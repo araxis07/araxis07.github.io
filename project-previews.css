@@ -7,6 +7,14 @@
 .screen img { width: 100%; height: auto; }
 .screen-home { width: 76%; left: 6%; top: 10%; }
 .screen-planner { width: 48%; right: 5%; bottom: 7%; }
+.roam-preview { min-width: 0; }
+.roam-preview[data-interactive] .screen { position: relative; inset: auto; width: 88%; grid-area: 1 / 1; }
+.preview-controls { padding-top: .65rem; }
+.preview-controls [role="group"] { display: inline-flex; border: 1px solid var(--ash); border-radius: 1.6rem; padding: 2px; }
+.preview-controls button { min-height: 44px; padding: .35rem 1rem; border: 0; border-radius: 1.4rem; font-size: .88rem; line-height: 1.3; }
+.preview-controls button:hover { background: var(--tint); }
+.preview-controls button[aria-pressed="true"] { background: var(--ink); color: var(--paper); }
+.preview-controls button:focus-visible { outline-offset: 2px; }
 .siam-visual { background: var(--grape); }
 .siam-visual > img { position:absolute; top: 9%; width:76%; height:auto; border: 1px solid var(--ash); border-radius:.35rem; box-shadow:0 .5rem 1.2rem #22223b55; }
 .sakura-visual { aspect-ratio: 1.78; }

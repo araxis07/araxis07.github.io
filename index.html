@@ -20,7 +20,7 @@
     <meta name="twitter:description" content="Full-stack products, multilingual travel experiences, AI systems, and data-driven interfaces.">
     <meta name="twitter:image" content="https://araxis07.github.io/assets/og-portfolio.jpg">
     <link rel="canonical" href="https://araxis07.github.io/">
-    <link rel="icon" href="./assets/mark.svg" type="image/svg+xml">
+    <link rel="icon" href="./assets/pavornprat-icon.png" type="image/png" sizes="128x128">
     <link rel="stylesheet" href="./styles.css">
     <title>Pavornprat Mokarat — Junior Software Developer</title>
     <script type="application/ld+json">
@@ -47,7 +47,10 @@
     <a class="skip-link" href="#main-content">Skip to content</a>
     <header class="site-header">
       <nav class="shell nav" aria-label="Main navigation">
-        <a class="brand" href="#top" aria-label="Aon Mokarat, home"><span class="brand-mark" aria-hidden="true">pm.</span>Aon Mokarat</a>
+        <a class="brand" href="#top" aria-label="Pavornprat Mokarat, home">
+          <img src="assets/pavornprat-icon.png" width="38" height="38" alt="">
+          <span>Pavornprat Mokarat</span>
+        </a>
         <button class="nav-toggle" type="button" data-nav-toggle aria-expanded="false" aria-controls="nav-menu" aria-label="Open navigation">Menu</button>
         <div class="nav-menu" id="nav-menu" data-nav-menu>
           <a href="#projects">Work</a><a href="#about">About</a><a href="#experience">Experience</a><a href="#skills">Skills</a><a href="#telemetry">GitHub</a><a href="#contact">Contact</a>
@@ -79,7 +82,19 @@
 
           <div class="projects-grid">
             <article class="project-card project-usa reveal" data-delay="1">
-              <div class="project-window lead-visual"><div class="screen screen-home"><img src="assets/roam-america-home.webp" width="1440" height="960" alt="Roam America discovery page" loading="lazy"></div><div class="screen screen-planner"><img src="assets/roam-america-planner.webp" width="1440" height="960" alt="Roam America daily itinerary planner" loading="lazy"></div></div><div class="project-copy">
+              <figure class="roam-preview" aria-label="Roam America screenshots">
+                <div class="project-window lead-visual" id="roam-screens">
+                  <div class="screen screen-home" id="roam-home"><img src="assets/roam-america-home.webp" width="1440" height="960" alt="Roam America discovery page" loading="lazy"></div>
+                  <div class="screen screen-planner" id="roam-planner"><img src="assets/roam-america-planner.webp" width="1440" height="960" alt="Roam America daily itinerary planner" loading="lazy"></div>
+                </div>
+                <figcaption class="preview-controls" hidden>
+                  <div role="group" aria-label="Choose a Roam America screenshot">
+                    <button type="button" aria-controls="roam-home" aria-pressed="true">Home</button>
+                    <button type="button" aria-controls="roam-planner" aria-pressed="false">Daily Planner</button>
+                  </div>
+                </figcaption>
+              </figure>
+              <div class="project-copy">
                 <p class="work-category">multilingual travel platform</p><h3>Roam America</h3>
                 <p>A five-language travel guide and itinerary planner for all 50 U.S. states, combining curated destination content, route-aware daily planning, offline reading, and optional cloud sharing.</p>
                 <details class="build-notes"><summary>Build notes</summary><ul class="project-highlights">
@@ -217,7 +232,11 @@
         </div>
         <div class="about-grid">
           <div class="about-copy reveal">
-            <div class="byline"><img src="https://avatars.githubusercontent.com/u/143167601?v=4" width="64" height="64" loading="lazy" alt="Pavornprat Mokarat"><div><strong>Pavornprat “Aon” Mokarat</strong><a href="https://github.com/araxis07/araxis07">GitHub profile <i class="out-arrow" aria-hidden="true"></i></a></div></div><p>I’m an early-career software developer with a B.Sc. in Information Technology from Thai-Nichi Institute of Technology. I enjoy turning complex requirements into products that feel clear to users and remain maintainable for developers.</p>
+            <div class="byline">
+              <img src="assets/pavornprat.jpg" width="64" height="64" loading="lazy" alt="">
+              <div><strong>Pavornprat Mokarat</strong><a href="https://github.com/araxis07/araxis07">GitHub profile <i class="out-arrow" aria-hidden="true"></i></a></div>
+            </div>
+            <p>I’m an early-career software developer with a B.Sc. in Information Technology from Thai-Nichi Institute of Technology. I enjoy turning complex requirements into products that feel clear to users and remain maintainable for developers.</p>
             <p>My experience spans IT operations, classroom support, full-stack product development, data-rich interfaces, testing, and continuous integration. I’m currently completing a one-year Japanese language program in Tokyo while strengthening my engineering craft.</p>
           <p>I work across frontend interfaces, backend APIs, and data visualization, with attention to accessibility and secure application workflows.</p></div>
           <aside class="principle-card reveal" data-delay="1">

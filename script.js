@@ -138,4 +138,21 @@ motionToggle.addEventListener('click', () => {
 reducedMotion.addEventListener('change', applyMotionPreference);
 applyMotionPreference();
 
+const preview = document.querySelector('.roam-preview');
+const previewControls = preview.querySelector('.preview-controls');
+const screenButtons = [...previewControls.querySelectorAll('button[aria-controls]')];
+function selectScreen(selected) {
+  for (const button of screenButtons) {
+    const active = button === selected;
+    document.getElementById(button.getAttribute('aria-controls')).hidden = !active;
+    button.setAttribute('aria-pressed', String(active));
+  }
+}
+for (const button of screenButtons) {
+  button.addEventListener('click', () => selectScreen(button));
+}
+selectScreen(screenButtons[0]);
+preview.dataset.interactive = '';
+previewControls.hidden = false;
+
 document.querySelector('[data-year]').textContent = String(new Date().getFullYear());
