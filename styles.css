@@ -77,7 +77,7 @@ button { background: none; }
 .work-shortcuts > span { color: var(--grape); }
 .projects-grid { display: grid; grid-template-columns: minmax(0,1fr) minmax(0,1fr); gap: 3.2rem 2.6rem; }
 .project-card { min-width: 0; border-top: 1px solid var(--rule); padding-top: 1.2rem; }
-.project-card.project-usa, .project-card.project-sakura { grid-column: 1/-1; display: grid; grid-template-columns: minmax(0,1.26fr) minmax(0,.74fr); align-items: center; gap: clamp(1.4rem, 3.7vw, 3.4rem); }
+.project-card:is(.project-usa, .project-sakura, .project-japan) { grid-column: 1/-1; display: grid; grid-template-columns: minmax(0,1.26fr) minmax(0,.74fr); align-items: center; gap: clamp(1.4rem, 3.7vw, 3.4rem); }
 .project-card.project-sakura { grid-template-columns: minmax(0,.85fr) minmax(0,1.15fr); }
 .project-sakura .project-window { order: 2; }
 .project-copy { padding: 1.15rem 0 0; }
@@ -177,6 +177,8 @@ blockquote { font: italic clamp(1.5rem, 2.5vw, 2.2rem)/1.25 var(--serif); margin
 .case-study-body p, .case-study-body li, .case-study-note p { margin:0; color:var(--grape); }
 .case-study-body ul { padding-left:1.2rem; margin:0; }
 .case-study-gallery { display:grid; grid-template-columns:1fr 1fr; gap:1rem; }
+.japan-gallery { grid-template-columns: minmax(0,.65fr) minmax(0,1.35fr); }
+.japan-gallery a { display: block; }
 .case-study-gallery figure { min-width:0; }
 .case-study-gallery img { width:100%; height:auto; }
 .case-study-gallery figcaption { color:var(--grape); font-size:.81rem; padding:.5rem 0; }
@@ -222,9 +224,9 @@ html[data-motion="paused"] *, html[data-motion="paused"] *::before { animation:n
   .hero h1 { font-size: clamp(3.7rem, 14vw, 5.3rem); }
   .hero-print { width:min(100%, 26rem); margin:1.6rem auto .2rem; padding-inline:.6rem; }
   .hero-foot { margin-top:1.25rem; }
-  .projects-grid, .project-card.project-usa, .project-card.project-sakura, .about-grid, .skills-layout, .credentials-grid, .education-grid, .telemetry-layout, .timeline-item, .case-study-body { grid-template-columns:1fr; }
+  .projects-grid, .project-card:is(.project-usa, .project-sakura, .project-japan), .about-grid, .skills-layout, .credentials-grid, .education-grid, .telemetry-layout, .timeline-item, .case-study-body { grid-template-columns:1fr; }
   .projects-grid { gap:2.1rem; }
-  .project-card.project-usa, .project-card.project-sakura { display:block; }
+  .project-card:is(.project-usa, .project-sakura, .project-japan) { display:block; }
   .timeline-item { gap:.7rem; }
   .timeline-meta { display:flex; flex-wrap:wrap; gap:1rem; }
   .education-grid { gap:.5rem; }

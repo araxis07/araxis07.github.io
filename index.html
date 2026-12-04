@@ -78,7 +78,7 @@
 
 <section class="section shell work" id="projects">
         <div>
-          <div class="work-heading"><div><h2>Selected work</h2></div><a class="inline-link" href="#system-map">Explore the system map ↓</a></div><nav class="work-shortcuts" aria-label="Featured case studies"><span>Featured</span><a href="#case-study-siam" data-case-study-open="case-study-siam">Siam Luxe</a><a href="#case-study-ai" data-case-study-open="case-study-ai">AI Knowledge Base</a><a href="#case-study-usa" data-case-study-open="case-study-usa">Roam America</a></nav>
+          <div class="work-heading"><div><h2>Selected work</h2></div><a class="inline-link" href="#system-map">Explore the system map ↓</a></div><nav class="work-shortcuts" aria-label="Featured case studies"><span>Featured</span><a href="#case-study-siam" data-case-study-open="case-study-siam">Siam Luxe</a><a href="#case-study-ai" data-case-study-open="case-study-ai">AI Knowledge Base</a><a href="#case-study-usa" data-case-study-open="case-study-usa">Roam America</a><a href="#case-study-japan-travel" data-case-study-open="case-study-japan-travel">Japan Travel</a></nav>
 
           <div class="projects-grid">
             <article class="project-card project-usa reveal" data-delay="1">
@@ -200,10 +200,30 @@
               </div>
             </article>
 
-            </div>
+            <article class="project-card project-japan reveal" id="project-japan-travel" aria-labelledby="japan-travel-name">
+              <a class="japan-cover" href="#case-study-japan-travel" data-case-study-open="case-study-japan-travel" aria-haspopup="dialog" aria-label="View the Japan Travel case study">
+                <img src="assets/japan-travel-home.webp" width="1440" height="801" loading="lazy" decoding="async" alt="Japan Travel’s Thai homepage, with a Kyoto street photograph beside the introduction">
+              </a>
+              <div class="project-copy">
+                <p class="work-category">Travel guides &amp; itinerary planning</p><h3 id="japan-travel-name">Japan Travel</h3>
+                <p>Find your way from the airport to your first hotel, then plan the rest of your trip. Japan Travel pairs guides to all 47 prefectures with searchable street maps and a day-by-day itinerary.</p>
+                <details class="build-notes"><summary>Build notes</summary><ul class="project-highlights">
+                  <li>First-visit guidance and prefecture guides in eight languages</li>
+                  <li>A day-by-day plan for stops and lodging, with private notes and a trip budget</li>
+                  <li>Offline HTML itineraries, calendar export, and JSON backups</li>
+                </ul></details>
+                <div class="tags"><span>Next.js</span><span>React</span><span>TypeScript</span><span>Leaflet</span><span>Three.js</span></div>
+                <div class="project-actions">
+                  <a class="project-link project-case-study" href="#case-study-japan-travel" data-case-study-open="case-study-japan-travel" aria-haspopup="dialog">View case study <span aria-hidden="true">→</span></a>
+                  <a class="project-source" href="https://github.com/araxis07/Website-Japan" aria-label="View Japan Travel source code on GitHub">Source code <span aria-hidden="true"><i class="out-arrow" aria-hidden="true"></i></span></a>
+                </div>
+                <p class="project-statusline">Runs locally · trip plans stay in the browser</p>
+              </div>
+            </article>
+          </div>
         <!-- SYSTEM MAP START -->
         <details id="system-map" class="system-map-panel">
-          <summary><span>System map</span><small>4 branches · 6 projects</small></summary>
+          <summary><span>System map</span><small>4 branches · 7 projects</small></summary>
           <div class="map-body"><h3>Projects by focus</h3><div class="map-tree"><div class="map-branch"><h4>Web Products</h4>
           <ul><li><a href="https://github.com/araxis07/Siam-Luxe" data-case-study-open="case-study-siam" aria-haspopup="dialog">
               <strong>Siam Luxe</strong><span>Ordering + reservations</span><small>Next.js / Supabase</small>
@@ -217,6 +237,8 @@
               <strong>Sakura Trails</strong><span>Japan guide + trip planning</span><small>React / Three.js</small>
             </a></li><li><a href="https://github.com/araxis07/usa-travel-planner" data-case-study-open="case-study-usa" aria-haspopup="dialog">
               <strong>Roam America</strong><span>USA guide + daily planner</span><small>React / TypeScript</small>
+            </a></li><li><a href="https://github.com/araxis07/Website-Japan" data-case-study-open="case-study-japan-travel" aria-haspopup="dialog">
+              <strong>Japan Travel</strong><span>Prefecture guides + first-visit planning</span><small>Next.js / Leaflet</small>
             </a></li></ul></div><div class="map-branch"><h4>Terminal Systems</h4>
           <ul><li><a href="https://github.com/araxis07/Nexus-Tech" data-case-study-open="case-study-nexus" aria-haspopup="dialog">
               <strong>Nexus Tech</strong><span>Offline business simulation</span><small>Python / SQLite</small>
@@ -528,6 +550,40 @@
             </div>
             <aside class="case-study-note"><strong>Current status</strong><p>The feature-rich local-first build is implemented and verified. Public hosting, production environment configuration, and activation of the optional Supabase account services remain before launch.</p></aside>
             <footer class="case-study-footer"><a class="no-script-close" href="#projects">Return to projects</a><a class="text-link case-study-permalink" href="https://araxis07.github.io/#case-study-usa">Direct link <i class="out-arrow" aria-hidden="true"></i></a><a class="button button-primary" href="https://github.com/araxis07/usa-travel-planner">View source code <span aria-hidden="true"><i class="out-arrow" aria-hidden="true"></i></span></a><span>Deployment-ready build · public launch pending</span></footer>
+          </div>
+        </dialog>
+
+        <dialog class="case-study-dialog" id="case-study-japan-travel" aria-labelledby="case-study-japan-travel-title">
+          <div class="case-study-shell">
+            <header class="case-study-header">
+              <div>
+                <p class="case-study-kicker">07 / TRAVEL GUIDES &amp; ITINERARY PLANNING</p>
+                <h2 id="case-study-japan-travel-title">Japan Travel</h2>
+                <p>A Japan guide for the practical parts of a first visit, from finding an airport transfer to taking an itinerary offline.</p>
+              </div>
+              <form method="dialog"><button class="dialog-close" value="close" aria-label="Close Japan Travel case study">×</button></form>
+            </header>
+            <div class="case-study-metrics" aria-label="Japan Travel project summary">
+              <div><span>COVERAGE</span><strong>47 prefectures</strong></div>
+              <div><span>LANGUAGES</span><strong>8 interface languages</strong></div>
+              <div><span>FIRST VISIT</span><strong>6 steps</strong></div>
+            </div>
+            <div class="case-study-body">
+              <section><h3>Problem</h3><p>A list of places to visit leaves a first-time traveller with practical questions. Which train gets me to my hotel? Which stops fit the same day? What can I read if I lose my connection?</p></section>
+              <section><h3>From guide to itinerary</h3><p>The first-visit guide starts with arrival information. Travellers can look up a prefecture, filter places on a street map, then save a stop to a particular day alongside their own stops and accommodation.</p></section>
+              <section><h3>Engineering approach</h3><p>Next.js routes share place data across eight locales. Leaflet handles street maps. Trip edits stay in the browser, with Web Locks coordinating writes across tabs. A JSON backup lets travellers restore a plan in another browser.</p></section>
+              <section><h3>Delivered</h3><ul><li>Airport-to-hotel guides, regional itineraries, and directions from map pins</li><li>A trip planner with lodging, private notes, and budget estimates in yen</li><li>Calendar export, printable plans, and a downloadable HTML itinerary for offline reading</li></ul></section>
+            </div>
+            <div class="case-study-gallery japan-gallery" aria-label="Japan Travel interface screenshots">
+              <figure><a href="assets/japan-travel-arrival.webp"><img src="assets/japan-travel-arrival.webp" width="511" height="907" alt="Airport-to-hotel guide with airport choices, late arrivals, luggage, and step-free transfers" loading="lazy" decoding="async"></a><figcaption>First visit · airport-to-hotel guidance</figcaption></figure>
+              <figure><a href="assets/japan-travel-planner.webp"><img src="assets/japan-travel-planner.webp" width="1080" height="921" alt="Kyoto itinerary showing accommodation, a yen budget for two travellers, and backup or offline export controls" loading="lazy" decoding="async"></a><figcaption>My trip · budget and export tools for a sample Kyoto itinerary</figcaption></figure>
+            </div>
+            <aside class="case-study-note"><strong>Using the project</strong><p>The app runs locally without an account or API key. The downloaded itinerary works offline. Street-map tiles and external directions need an internet connection.</p></aside>
+            <footer class="case-study-footer">
+              <a class="no-script-close" href="#projects">Return to projects</a>
+              <a class="text-link case-study-permalink" href="https://araxis07.github.io/#case-study-japan-travel">Direct link <i class="out-arrow" aria-hidden="true"></i></a>
+              <a class="button button-primary" href="https://github.com/araxis07/Website-Japan">View source code <span aria-hidden="true"><i class="out-arrow" aria-hidden="true"></i></span></a>
+            </footer>
           </div>
         </dialog>
 

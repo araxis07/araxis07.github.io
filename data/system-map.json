@@ -60,6 +60,14 @@
           "stack": "React / TypeScript",
           "case_study": "case-study-usa",
           "number": 6
+        },
+        {
+          "name": "Japan Travel",
+          "repo": "Website-Japan",
+          "description": "Prefecture guides + first-visit planning",
+          "stack": "Next.js / Leaflet",
+          "case_study": "case-study-japan-travel",
+          "number": 7
         }
       ]
     },
@@ -109,6 +117,11 @@
       "repository": "araxis07/usa-travel-planner",
       "path": "README.md",
       "blob_sha": "afd0556aa14388ebb54db80416f8102259705731"
+    },
+    {
+      "repository": "araxis07/Website-Japan",
+      "path": "README.md",
+      "blob_sha": "8a2938d8de881b08a0ef35c3f5d09cfb22f28e6d"
     }
   ]
 }

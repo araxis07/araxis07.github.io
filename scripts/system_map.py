@@ -21,9 +21,10 @@ def render(data):
             </a></li>''')
         branches.append(f'''<div class="map-branch"><h4>{escape(branch["label"].title())}</h4>
           <ul>{''.join(items)}</ul></div>''')
+    project_count = sum(len(branch["projects"]) for branch in data["branches"])
     return f'''{START}
         <details id="system-map" class="system-map-panel">
-          <summary><span>System map</span><small>4 branches · 6 projects</small></summary>
+          <summary><span>System map</span><small>{len(branches)} branches · {project_count} projects</small></summary>
           <div class="map-body"><h3>Projects by focus</h3><div class="map-tree">{''.join(branches)}</div></div>
         </details>
         {END}'''

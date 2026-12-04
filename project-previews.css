@@ -17,6 +17,8 @@
 .preview-controls button:focus-visible { outline-offset: 2px; }
 .siam-visual { background: var(--grape); }
 .siam-visual > img { position:absolute; top: 9%; width:76%; height:auto; border: 1px solid var(--ash); border-radius:.35rem; box-shadow:0 .5rem 1.2rem #22223b55; }
+.japan-cover { display: block; padding: clamp(.5rem, 1.2vw, 1.1rem); background: var(--tint); border: 1px solid var(--rule); }
+.japan-cover img { width: 100%; height: auto; }
 .sakura-visual { aspect-ratio: 1.78; }
 .diagram { width:100%; height:100%; display:flex; align-items:center; justify-content:center; flex-direction:column; gap:.45rem; padding:1rem; }
 .diagram > span { font:italic clamp(1.35rem,2.2vw,2.05rem) var(--serif); }
