@@ -16,7 +16,7 @@ def render(data):
             repo = escape(project["repo"], quote=True)
             dialog = escape(project["case_study"], quote=True)
             name = escape(project["name"])
-            items.append(f'''<li><a href="https://github.com/araxis07/{repo}" data-case-study-open="{dialog}" aria-haspopup="dialog">
+            items.append(f'''<li><a href="https://github.com/araxis07/{repo}" data-case-study-open="{dialog}" data-landmark="{escape(project["landmark"])}" aria-haspopup="dialog">
               <strong>{name}</strong><span>{escape(project["description"])}</span><small>{escape(project["stack"])}</small>
             </a></li>''')
         branches.append(f'''<div class="map-branch"><h4>{escape(branch["label"].title())}</h4>
@@ -24,8 +24,8 @@ def render(data):
     project_count = sum(len(branch["projects"]) for branch in data["branches"])
     return f'''{START}
         <details id="system-map" class="system-map-panel">
-          <summary><span>System map</span><small>{len(branches)} branches · {project_count} projects</small></summary>
-          <div class="map-body"><h3>Projects by focus</h3><div class="map-tree">{''.join(branches)}</div></div>
+          <summary><span>Project atlas</span><small>{len(branches)} branches · {project_count} projects</small></summary>
+          <div class="map-body"><div class="map-tree">{''.join(branches)}</div></div>
         </details>
         {END}'''
 

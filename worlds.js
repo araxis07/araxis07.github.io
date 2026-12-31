@@ -4,6 +4,7 @@
   const scene = document.querySelector('.scene');
   const canvas = scene.querySelector('canvas');
   const context = canvas.getContext('2d');
+  if (!context) return;
   const terrain = document.querySelector('.terrain');
   const landscape = document.querySelector('.landscape');
   const artWidth = 1881;
@@ -59,6 +60,7 @@
   function fitScene() {
     const width = scene.clientWidth;
     const height = scene.clientHeight;
+    if (!width || !height) return;
     const density = Math.min(window.devicePixelRatio, 1.5);
     canvas.width = Math.round(width * density);
     canvas.height = Math.round(height * density);
@@ -70,9 +72,9 @@
     const compact = window.matchMedia('(max-width: 740px)').matches;
     const minX = (width * (compact ? .06 : .44) - offsetX) / scale + 112;
     const maxX = (width - offsetX) / scale - 112;
-    const left = Math.min(Math.max(minX, 930), maxX);
+    const left = Math.min(Math.max(minX, 880), maxX);
     const portrait = compact && height > width;
-    const right = portrait ? maxX : Math.max(left, Math.min(1250, maxX));
+    const right = portrait ? maxX : Math.max(left, Math.min(1420, maxX));
     flight = {
       center: (left + right) / 2,
       radius: (right - left) / 2,
@@ -138,7 +140,46 @@
       sparkle(885 + p.x * .065, 660 + p.y * .07, 3, '#eaffff', glint);
     }
   }
+  function glow(x, y, r, shade, alpha) {
+    const halo = context.createRadialGradient(x,y,0,x,y,r);
+    halo.addColorStop(0,shade);
+    halo.addColorStop(1,'transparent');
+    context.globalAlpha=alpha;
+    context.fillStyle=halo;
+    context.fillRect(x-r,y-r,r*2,r*2);
+  }
+  function skyDetails() {
+    const dark=root.dataset.sky==='night';
+    if (dark) {
+      for (const p of particles) {
+        sparkle(p.x,p.y*.36,2,'#d4eeff',.55+.4*Math.sin(time+p.phase));
+      }
+      glow(1170,108,120,'#a0d3fc',.65);
+      for (let i=-6;i<=6;i++) {
+        const r = Math.round(Math.sqrt(44-i*i));
+        context.fillStyle = '#fff5cb';
+        context.globalAlpha=1;
+        context.fillRect(1170-r*5,108+i*5,r*10,5);
+      }
+      for (let i=0;i<25;i++) {
+        const p=particles[i];
+        const x=870+p.x*.48+Math.sin(time*.72+p.phase)*27;
+        const y=435+p.y*.42+Math.cos(time+p.phase)*21;
+        const intensity=.44+.4*Math.sin(p.phase+time*1.5);
+        glow(x,y,17,'#ddff54',intensity);
+        square(x-2,y-2,5,'#fbff9c',intensity);
+      }
+    }
+    for (let i=0;i<5;i++) {
+      const x=(410*i+time*(6+i*2))%2180-230;
+      const y=46+(i%3)*61;
+      context.fillStyle=dark?'#9999ee':'#fffbea';
+      context.globalAlpha=dark ? .18 : .4;
+      for (const [dx,dy,w,h] of [[0,0,180,13],[40,-11,106,11],[60,-20,38,9],[180,6,25,7]]) context.fillRect(Math.floor(x)+dx,y+dy,w,h);
+    }
+  }
   function meadow() {
+    skyDetails();
     water();
     for (let i = 0; i < 18; i++) {
       const p = particles[i];
@@ -163,6 +204,12 @@
     }
   }
   function lava() {
+    context.save();
+    context.globalCompositeOperation='screen';
+    for(const [x,y,r] of [[1010,685,380],[1080,196,166],[1570,781,260]]) {
+      glow(x,y,r,'#ff6b16',.27+.1*Math.sin(time*2+x));
+    }
+    context.restore();
     for (const [x, y, width, length] of [[1027, 119, 48, 179], [1092, 36, 30, 239], [586, 204, 18, 114], [751, 15, 26, 107], [1040, 433, 40, 156]]) {
       for (let i = 0; i < 8; i++) {
         const p = particles[i];
@@ -188,11 +235,11 @@
   let spell;
   wyvern.addEventListener('load', draw);
   function prepareDragon() {
-    if (world === 'end' && !wyvern.src) wyvern.src = 'assets/wyvern.webp';
+    if (root.dataset.view !== 'professional' && world === 'end' && !wyvern.src) wyvern.src = 'assets/wyvern.webp';
   }
   function dragon() {
     if (!wyvern.naturalWidth) return;
-    const orbit = time * .48;
+    const orbit = time * .38;
     const depth = (1 + Math.cos(orbit)) / 2;
     const facing = Math.cos(orbit) >= 0 ? 1 : -1;
     const width = (161 + depth * 63) * (flight.height < 170 ? .67 : 1);
@@ -227,6 +274,19 @@
     }
   }
   function night() {
+    // Distant crystal islets bob independently behind the flight path.
+    for(let i=0;i<3;i++){
+      const x=[876,1330,1620][i], y=Math.round([206,91,230][i]+10*Math.sin(time*.7+i*2));
+      const size=i===0?5:3;
+      for(let k=0;k<7;k++){
+        context.fillStyle=['#a694bd','#594287','#302850'][Math.min(2,k)];
+        context.globalAlpha=.92;
+        context.fillRect(x-(8-k)*size,y+k*size,(16-2*k)*size,size);
+      }
+      glow(x,y-12,55,'#a954ff',.72);
+      for(let k=0;k<4;k++)square(x-4,y-k*5-6,6,'#ddacff');
+      sparkle(x,y-31-7*Math.sin(time+i),4,'#ffe6ff',.8);
+    }
     for (let i = 0; i < 2; i++) {
       const progress = (time * .21 + i * .47) % 1;
       if (progress > .21) continue;
@@ -240,6 +300,7 @@
   }
 
   function draw() {
+    if (!canvas.width || !canvas.height || root.dataset.view==='professional') return;
     context.clearRect(0, 0, artWidth, artHeight);
     if (world === 'overworld') meadow();
     if (world === 'nether') lava();
@@ -260,17 +321,27 @@
       }
     }
   }
+  let lastOffset;
+  function parallax() {
+    const offset = root.dataset.motion === 'paused' || root.classList.contains('scenic') ? 0 : Math.min(24,Math.max(0,scrollY*.04));
+    if (offset === lastOffset) return;
+    lastOffset = offset;
+    // Translate the art and the effects together to keep water and lava aligned.
+    for(const layer of [landscape,canvas]) layer.style.transform = offset ? 'translateY('+offset+'px)' : '';
+  }
   function tick(now) {
     if (now - last >= 1000 / 30) {
       time += Math.min(.08, (now - last) / 1000);
       last = now;
+      parallax();
       draw();
     }
     frame = requestAnimationFrame(tick);
   }
   function updatePlayback() {
     cancelAnimationFrame(frame);
-    if (!visible || document.hidden || root.dataset.motion === 'paused' || root.classList.contains('dialog-open')) return;
+    parallax();
+    if (root.dataset.view==='professional' || !visible || document.hidden || root.dataset.motion === 'paused' || root.classList.contains('dialog-open')) return;
     last = performance.now();
     frame = requestAnimationFrame(tick);
   }
@@ -283,12 +354,15 @@
     paintTerrain();
     draw();
     if (root.dataset.motion !== 'paused' && visible && scene.animate) {
+      scene.classList.remove('travel');
+      void scene.offsetWidth;
+      scene.classList.add('travel');
       scene.animate([{ opacity: .42 }, { opacity: 1 }], { duration: 350, easing: 'ease-out' });
     }
   }
   scene.addEventListener('click', (event) => {
     if (root.dataset.motion === 'paused') return;
-    const rect = scene.getBoundingClientRect();
+    const rect = canvas.getBoundingClientRect();
     const target = {
       x: (event.clientX - rect.left - offsetX) / scale,
       y: (event.clientY - rect.top - offsetY) / scale,
@@ -297,6 +371,9 @@
     if (world === 'end') spell = target;
     else burst = target;
   });
+  scene.addEventListener('animationend',()=>scene.classList.remove('travel'));
+  document.addEventListener('viewchange',()=>{ prepareDragon(); fitScene(); updatePlayback(); });
+  document.addEventListener('skychange',draw);
   document.addEventListener('worldchange', transition);
   document.addEventListener('motionchange', updatePlayback);
   document.addEventListener('visibilitychange', updatePlayback);

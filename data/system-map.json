@@ -8,12 +8,13 @@
       "color": "accent",
       "projects": [
         {
-          "name": "Siam Luxe",
+          "name": "Siam Lux",
           "repo": "Siam-Luxe",
           "description": "Ordering + reservations",
           "stack": "Next.js / Supabase",
           "case_study": "case-study-siam",
-          "number": 1
+          "number": 1,
+          "landmark": "Restaurant"
         },
         {
           "name": "AI Knowledge Base",
@@ -21,7 +22,8 @@
           "description": "Document search + grounded Q&A",
           "stack": "Next.js / pgvector",
           "case_study": "case-study-ai",
-          "number": 2
+          "number": 2,
+          "landmark": "Library"
         }
       ]
     },
@@ -36,7 +38,8 @@
           "description": "Local finance dashboard",
           "stack": "Next.js / Recharts",
           "case_study": "case-study-finance",
-          "number": 4
+          "number": 4,
+          "landmark": "Bank"
         }
       ]
     },
@@ -51,7 +54,8 @@
           "description": "Japan guide + trip planning",
           "stack": "React / Three.js",
           "case_study": "case-study-sakura",
-          "number": 5
+          "number": 5,
+          "landmark": "Cherry village"
         },
         {
           "name": "Roam America",
@@ -59,7 +63,8 @@
           "description": "USA guide + daily planner",
           "stack": "React / TypeScript",
           "case_study": "case-study-usa",
-          "number": 6
+          "number": 6,
+          "landmark": "National park"
         },
         {
           "name": "Japan Travel",
@@ -67,7 +72,8 @@
           "description": "Prefecture guides + first-visit planning",
           "stack": "Next.js / Leaflet",
           "case_study": "case-study-japan-travel",
-          "number": 7
+          "number": 7,
+          "landmark": "Rail station"
         }
       ]
     },
@@ -82,7 +88,8 @@
           "description": "Offline business simulation",
           "stack": "Python / SQLite",
           "case_study": "case-study-nexus",
-          "number": 3
+          "number": 3,
+          "landmark": "Tech city"
         }
       ]
     }
