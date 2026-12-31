@@ -1,40 +1,62 @@
-/* Published product screens, project photography, and labeled illustrations. */
-.project-window { position: relative; display: grid; place-items: center; overflow: hidden; aspect-ratio: 1.95; background: var(--tint); }
-.project-window > img { width: 100%; height: 100%; object-fit: cover; }
-.project-window > small { position: absolute; left: 1rem; bottom: .7rem; padding: .15rem .6rem; font-size: .74rem; background: var(--paper); color: var(--ink); }
-.lead-visual { aspect-ratio: 1.57; background: var(--almond); isolation: isolate; }
-.screen { position: absolute; overflow: hidden; border: 1px solid var(--grape); border-radius: .35rem; background: var(--paper); box-shadow: .4rem .7rem 1rem #22223b29; }
-.screen img { width: 100%; height: auto; }
-.screen-home { width: 76%; left: 6%; top: 10%; }
-.screen-planner { width: 48%; right: 5%; bottom: 7%; }
-.roam-preview { min-width: 0; }
-.roam-preview[data-interactive] .screen { position: relative; inset: auto; width: 88%; grid-area: 1 / 1; }
-.preview-controls { padding-top: .65rem; }
-.preview-controls [role="group"] { display: inline-flex; border: 1px solid var(--ash); border-radius: 1.6rem; padding: 2px; }
-.preview-controls button { min-height: 44px; padding: .35rem 1rem; border: 0; border-radius: 1.4rem; font-size: .88rem; line-height: 1.3; }
-.preview-controls button:hover { background: var(--tint); }
-.preview-controls button[aria-pressed="true"] { background: var(--ink); color: var(--paper); }
-.preview-controls button:focus-visible { outline-offset: 2px; }
-.siam-visual { background: var(--grape); }
-.siam-visual > img { position:absolute; top: 9%; width:76%; height:auto; border: 1px solid var(--ash); border-radius:.35rem; box-shadow:0 .5rem 1.2rem #22223b55; }
-.japan-cover { display: block; padding: clamp(.5rem, 1.2vw, 1.1rem); background: var(--tint); border: 1px solid var(--rule); }
-.japan-cover img { width: 100%; height: auto; }
-.sakura-visual { aspect-ratio: 1.78; }
-.diagram { width:100%; height:100%; display:flex; align-items:center; justify-content:center; flex-direction:column; gap:.45rem; padding:1rem; }
-.diagram > span { font:italic clamp(1.35rem,2.2vw,2.05rem) var(--serif); }
-.diagram small { font-size:.77rem; }
-.diagram-ai { background:var(--almond); }
-.slips { width:4rem; height:3.8rem; position:relative; margin-bottom:.2rem; }
-.slips > * { position:absolute; left:.6rem; width:2.8rem; height:3.5rem; border:1px solid var(--grape); background:var(--paper); }
-.slips i:first-child { rotate:-14deg; translate:-.6rem .1rem; }
-.slips i:nth-child(2) { rotate:8deg; translate:.4rem 0; }
-.slips b { display:grid; place-items:center; font:2rem var(--serif); }
-.diagram-nexus { background:var(--ink); color:var(--paper); align-items:flex-start; padding-left:12%; }
-.terminal-line { font:clamp(1.1rem,2.4vw,1.85rem) ui-monospace,monospace; color:var(--almond); }
-.diagram-finance { background:var(--tint); }
-.bars { display:flex; align-items:end; gap:.4rem; padding:0 .65rem; height:4.6rem; border-bottom:1px solid var(--grape); }
-.bars i { width:.9rem; background:var(--grape); height:45%; }
-.bars i:nth-child(2n) { background:var(--ash); height:68%; }
-.bars i:nth-child(3n) { height:83%; }
-.bars i:last-child { height:96%; }
-@media(max-width:410px) { .diagram small { font-size:.71rem; } }
+/* Product screens use their original colours in every world. */
+.project-window, .japan-cover {
+  position: relative;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  aspect-ratio: 1.83;
+  border: 2px solid var(--black);
+  background: var(--page);
+}
+.project-window > img, .japan-cover img, .screen img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: scale .24s ease;
+}
+.siam-visual > img { object-position: center 8%; }
+.project-window > small {
+  position: absolute;
+  left: .65rem;
+  bottom: .65rem;
+  padding: .18rem .5rem;
+  font-size: .74rem;
+  background: #10151be8;
+  color: white;
+}
+.roam-preview { min-width: 0; position: relative; }
+.screen { position: absolute; inset: 0; }
+.screen-planner { width: 53%; left: 43%; top: 30%; border: 2px solid var(--page); }
+.roam-preview[data-interactive] .screen { inset: 0; width: 100%; border: none; }
+.preview-controls {
+  position: absolute;
+  left: .65rem;
+  bottom: .65rem;
+  background: #10151be8;
+  border: 2px solid #10151b;
+}
+.preview-controls [role="group"] { display: flex; }
+.preview-controls button { min-height: 32px; padding-inline: .52rem; font-size: .75rem; font-weight: 650; }
+.preview-controls button:hover { text-decoration: underline; }
+.preview-controls button[aria-pressed="true"] { background: var(--ink); color: var(--page); }
+.preview-controls button:focus-visible { outline-offset: 0; }
+.diagram { width: 100%; height: 100%; display: flex; align-items: center; justify-content: center; flex-direction: column; gap: .4rem; padding: .85rem; }
+.diagram > span { font: 1.7rem/1 var(--display); }
+.diagram small { font-size: .78rem; }
+.diagram-ai { background: radial-gradient(ellipse at top, #365169, #122132); }
+.slips { width: 3.6rem; height: 3.3rem; position: relative; margin-bottom: .4rem; }
+.slips > * { position: absolute; left: .5rem; width: 2.6rem; height: 3.2rem; border: 3px solid #121822; background: #f6e6bf; color: #3f3643; box-shadow: inset 0 -4px #c09870; }
+.slips i:first-child { rotate: -14deg; translate: -.6rem .1rem; }
+.slips i:nth-child(2) { rotate: 8deg; translate: .5rem 0; }
+.slips b { display: grid; place-items: center; font: 2rem var(--display); }
+.diagram-nexus { background: repeating-linear-gradient(0deg,#ffffff05 0 1px,transparent 1px 4px), #0d1919; color: #afd3c6; align-items: flex-start; padding-left: 10%; }
+.terminal-line { font: clamp(1.55rem, 2.4vw, 1.95rem) var(--display); color: #97fcaf; }
+.diagram-finance { background: radial-gradient(ellipse at top, #55416c, #271f36); }
+.bars { display: flex; align-items: end; gap: .34rem; height: 3.8rem; margin-bottom: .4rem; }
+.bars i { width: 1rem; background: #ffdc72; height: 45%; box-shadow: inset 0 4px #fff2b0,inset -4px 0 #bc8737; transform-origin: bottom; transition: transform .22s; }
+.bars i:nth-child(2n) { height: 68%; transition-delay: .08s; }
+.bars i:nth-child(3n) { height: 83%; transition-delay: .15s; }
+.bars i:last-child { height: 96%; }
+@media (pointer: coarse) { .preview-controls button { min-height: 40px; } }
