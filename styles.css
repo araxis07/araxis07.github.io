@@ -387,7 +387,24 @@ blockquote { font-size: clamp(1.2rem, 1.7vw, 1.65rem); font-weight: 550; line-he
 .education-card { padding: clamp(1.3rem, 2.5vw, 2rem); }
 .education-card h3 { font-size: clamp(2rem, 2.6vw, 2.6rem); margin: .6rem 0; }
 .credentials-grid { margin-top: 2.3rem; }
-.credential-list { padding-left: 0; margin: 0; list-style: none; }
+#credentials { scroll-margin-top: 1.25rem; }
+.course-certificates { border-top: 1px solid var(--edge); padding: .65rem 0 .45rem; }
+.certificate-issuer { display: flex; align-items: baseline; justify-content: space-between; flex-wrap: wrap; gap: .25rem 1rem; margin-bottom: .15rem; }
+.certificate-issuer time { font-size: .85rem; color: var(--muted); }
+.course-certificates ul, .credential-list { padding-left: 0; margin: 0; list-style: none; }
+.course-certificates a {
+  display: grid;
+  grid-template-columns: max-content 1fr auto;
+  align-items: baseline;
+  gap: .75rem;
+  padding: .6rem 0;
+  line-height: 1.45;
+  text-wrap: balance;
+  text-decoration-color: var(--edge);
+}
+.course-certificates a span { font-size: .83rem; font-weight: 700; color: var(--accent); font-variant-numeric: tabular-nums; }
+.course-certificates .out-arrow { color: var(--accent); }
+.course-certificates a:is(:hover, :focus-visible) { color: var(--gold); text-decoration-color: currentColor; }
 .credential-list li { border-top: 1px solid var(--edge); padding: .55rem 0; }
 .credential-list span { font-size: .83rem; font-variant-numeric: tabular-nums; margin-right: .5rem; color: var(--accent); }
 .telemetry-stats { display: grid; grid-template-columns: 1fr 1fr; gap: 1.6rem; margin: 1.6rem 0; }
