@@ -8,6 +8,7 @@ const motionToggle = document.querySelector('[data-motion-toggle]');
 
 const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
 
+navToggle.hidden = false;
 const closeNavigation = (restoreFocus = false) => {
   const wasOpen = navToggle?.getAttribute('aria-expanded') === 'true';
   navToggle?.setAttribute('aria-expanded', 'false');
@@ -32,7 +33,7 @@ document.addEventListener('keydown', (event) => {
   }
 });
 window.addEventListener('resize', () => {
-  if (window.innerWidth > 960) closeNavigation();
+  if (window.innerWidth > 760) closeNavigation();
 }, { passive: true });
 
 // A heading entering the reading area wins. At the page end the shorter
@@ -46,7 +47,8 @@ function queueNavigation() {
     const line = document.querySelector('.site-header').offsetHeight + 80;
     const chosen = last ? sections.at(-1) : sections.filter(el => el.getBoundingClientRect().top <= line).at(-1);
     for (const link of navLinks) {
-      const active = link.hash === '#' + chosen?.id;
+      const section = ['skills','education'].includes(chosen?.id) ? 'about' : chosen?.id;
+      const active = link.hash === '#' + section;
       link.classList.toggle('active', active);
       if (active) link.setAttribute('aria-current', 'location');
       else link.removeAttribute('aria-current');
@@ -61,7 +63,11 @@ queueNavigation();
 let returningFromCase = false;
 const dialogOpeners = new WeakMap();
 const caseDialogs = [...document.querySelectorAll('.case-study-dialog')];
-const caseFromHash = () => caseDialogs.find((dialog) => `#${dialog.id}` === window.location.hash);
+const caseFromHash = () => {
+  if (!location.hash) return null;
+  const anchor = document.getElementById(location.hash.slice(1));
+  return anchor?.closest('.case-study-dialog');
+};
 const openCaseStudy = (dialog, opener) => {
   if (dialog.open) return;
   caseDialogs.forEach((other) => { if (other.open) other.close(); });
@@ -77,7 +83,12 @@ const syncCaseStudy = () => {
   returningFromCase = false;
   const target = caseFromHash();
   caseDialogs.forEach((dialog) => { if (dialog.open && dialog !== target) dialog.close(); });
-  if (target) openCaseStudy(target);
+  if (target) {
+    openCaseStudy(target);
+    if (location.hash.slice(1) !== target.id) {
+      document.getElementById(location.hash.slice(1))?.scrollIntoView({block:'center'});
+    }
+  }
 };
 document.querySelectorAll('[data-case-study-open]').forEach((button) => {
   button.addEventListener('click', (event) => {
@@ -101,7 +112,6 @@ function dismissCase(dialog) {
     history.replaceState(null, '', '#projects');
     syncCaseStudy();
     const matching = document.querySelector('.project-case-study[data-case-study-open="' + dialog.id + '"]');
-    if (matching?.closest('[hidden]')) document.querySelector('[data-filter=all]').click();
     matching?.closest('article')?.scrollIntoView({block:'center'});
   }
 }
@@ -128,28 +138,43 @@ window.addEventListener('popstate', syncCaseStudy);
 window.addEventListener('hashchange', syncCaseStudy);
 syncCaseStudy();
 
-const systemMap = document.getElementById('system-map');
-const revealMapFromLink = () => {
-  if (systemMap && location.hash === '#system-map') systemMap.open = true;
-};
-document.querySelector('.map-link').addEventListener('click', event => {
-  if (event.ctrlKey || event.altKey || event.metaKey || event.shiftKey) return;
-  systemMap.open = true;
-  if (location.hash === '#system-map') {
-    event.preventDefault();
-    systemMap.scrollIntoView();
-  }
-  systemMap.querySelector('summary').focus({preventScroll:true});
-});
-window.addEventListener('hashchange', revealMapFromLink);
-revealMapFromLink();
+// Expand before the browser follows an anchor, including repeated visits
+// to the same URL after a panel has been collapsed.
+for (const id of ['system-map', 'telemetry']) {
+  const panel = document.getElementById(id);
+  const trigger = document.querySelector('a[href="#' + id + '"]');
+  const summary = panel.querySelector('summary');
+  const reveal = () => {
+    if (location.hash === '#' + id) panel.open = true;
+  };
+  trigger.addEventListener('click', event => {
+    if (event.ctrlKey || event.altKey || event.metaKey || event.shiftKey) return;
+    panel.open = true;
+    if (location.hash === trigger.hash) {
+      event.preventDefault();
+      panel.scrollIntoView();
+    }
+    summary.focus({preventScroll:true});
+  });
+  summary.addEventListener('click', event => {
+    if (event.defaultPrevented || !panel.open) return;
+    // Avoid reopening a dismissed panel on return from a case study.
+    if (location.hash === trigger.hash) {
+      history.replaceState(null, '', id === 'system-map' ? '#projects' : '#about');
+    }
+    // The map summary is hidden while collapsed.
+    if (id === 'system-map') trigger.focus();
+  });
+  window.addEventListener('hashchange', reveal);
+  reveal();
+}
 
 let motionPaused = false;
 try { motionPaused = localStorage.getItem('araxis-motion') === 'paused'; } catch {}
 function applyMotionPreference() {
   const paused = motionPaused || reducedMotion.matches;
   root.dataset.motion = paused ? 'paused' : 'running';
-  motionToggle.hidden = false;
+  motionToggle.hidden = reducedMotion.matches;
   motionToggle.disabled = reducedMotion.matches;
   motionToggle.setAttribute('aria-pressed', String(paused));
   motionToggle.setAttribute('aria-label', reducedMotion.matches ? 'Animations reduced by system setting' : paused ? 'Resume animations' : 'Pause animations');
@@ -164,41 +189,22 @@ motionToggle.addEventListener('click', () => {
 reducedMotion.addEventListener('change', applyMotionPreference);
 applyMotionPreference();
 
-const preview = document.querySelector('.roam-preview');
-const previewControls = preview.querySelector('.preview-controls');
-const screenButtons = [...previewControls.querySelectorAll('button[aria-controls]')];
-function selectScreen(selected) {
-  for (const button of screenButtons) {
-    const active = button === selected;
-    document.getElementById(button.getAttribute('aria-controls')).hidden = !active;
-    button.setAttribute('aria-pressed', String(active));
-  }
-}
-for (const button of screenButtons) {
-  button.addEventListener('click', () => selectScreen(button));
-}
-selectScreen(screenButtons[0]);
-preview.dataset.interactive = '';
-previewControls.hidden = false;
-
 document.querySelector('[data-year]').textContent = String(new Date().getFullYear());
 
-// Keep the hero's height stable when the compact selector becomes available.
-const dock = document.getElementById('worlds');
-const worlds = dock.cloneNode(true);
-worlds.id = 'world-options';
-document.querySelector('.nav-tools').append(worlds);
-dock.hidden = false;
+// World controls live in one compact popover. Content uses a single layout,
+// including visits through the previous ?view=... links.
+const worlds = document.getElementById('worlds');
 const worldToggle = document.querySelector('.world-toggle');
-const worldButtons = [...document.querySelectorAll('[data-realm]')];
-const navTools = document.querySelector('.nav-tools');
+const worldButtons = [...worlds.querySelectorAll('[data-realm]')];
+const sceneTools = document.querySelector('.scene-tools');
 const header = document.querySelector('.site-header');
-const scenicToggle = document.querySelector('.scenic-toggle');
-const filters = document.querySelector('.project-filters');
+const exitScene = document.querySelector('.leave-scene');
 const projects = [...document.querySelectorAll('.project-card')];
+const lightToggle = document.querySelector('.light-toggle');
+sceneTools.hidden = false;
 
 function closeWorldMenu(restoreFocus = false) {
-  if (worldToggle.getAttribute('aria-expanded') !== 'true') return;
+  if (worlds.hidden) return;
   worldToggle.setAttribute('aria-expanded', 'false');
   worlds.hidden = true;
   if (restoreFocus) worldToggle.focus({ preventScroll: true });
@@ -208,122 +214,68 @@ worldToggle.addEventListener('click', () => {
   if (!worlds.hidden) return closeWorldMenu();
   worlds.hidden = false;
   worldToggle.setAttribute('aria-expanded', 'true');
-  worlds.querySelector('[aria-pressed="true"]').focus({ preventScroll: true });
+  worlds.querySelector('[data-realm][aria-pressed="true"]').focus({ preventScroll: true });
 });
 document.addEventListener('click', (event) => {
   if (!header.contains(event.target) || event.target.closest('.brand')) closeNavigation();
-  if (!navTools.contains(event.target)) closeWorldMenu();
+  if (!sceneTools.contains(event.target)) closeWorldMenu();
 });
-header.addEventListener('focusout', (event) => {
-  if (event.relatedTarget && !navTools.contains(event.relatedTarget)) closeWorldMenu();
-  if (event.relatedTarget && !header.contains(event.relatedTarget)) closeNavigation();
+document.addEventListener('focusin', event => {
+  if (!sceneTools.contains(event.target)) closeWorldMenu();
+  if (!header.contains(event.target)) closeNavigation();
 });
 function selectWorld(selected) {
   const name = selected.dataset.realm;
   const changed = root.dataset.world !== name;
   root.dataset.world = name;
-  document.querySelector('.light-toggle').hidden = name !== 'overworld';
+  lightToggle.hidden = name !== 'overworld';
   for (const button of worldButtons) {
-    button.setAttribute('aria-pressed', String(button.dataset.realm === name));
+    button.setAttribute('aria-pressed', String(button === selected));
   }
-  worldToggle.title = 'Choose world · ' + selected.textContent;
-  worldToggle.setAttribute('aria-label', 'Choose world, current world ' + selected.textContent);
+  worldToggle.querySelector('span').textContent = selected.textContent;
+  worldToggle.setAttribute('aria-label', 'Change world, current world ' + selected.textContent);
   document.querySelector('meta[name="theme-color"]').content = getComputedStyle(root).getPropertyValue('--page').trim();
   closeWorldMenu(true);
-  if (!changed) return;
-  try { localStorage.setItem('araxis-world', name); } catch {}
-  document.dispatchEvent(new Event('worldchange'));
+  if (changed) {
+    try { localStorage.setItem('araxis-world', name); } catch {}
+    document.dispatchEvent(new Event('worldchange'));
+  }
 }
-for (const button of worldButtons) {
-  button.addEventListener('click', () => selectWorld(button));
-}
+for (const button of worldButtons) button.addEventListener('click', () => selectWorld(button));
 selectWorld(worldButtons.find(button => button.dataset.realm === root.dataset.world));
 
 function setScenic(enabled) {
+  closeWorldMenu();
   root.classList.toggle('scenic', enabled);
-  const label = enabled ? 'Exit landscape' : 'View landscape';
-  scenicToggle.title = label;
-  scenicToggle.setAttribute('aria-label', label);
-  scenicToggle.setAttribute('aria-pressed', String(enabled));
-  header.inert = enabled;
-  document.querySelector('.chapters').inert = enabled;
-  document.querySelector('.contact-section').inert = enabled;
-  document.querySelector('.skip-link').inert = enabled;
-  scenicToggle.focus({ preventScroll: true });
+  for (const selector of ['.site-header','.intro','.chapters','.contact-section','.skip-link']) {
+    document.querySelector(selector).inert = enabled;
+  }
+  exitScene.hidden = !enabled;
+  (enabled ? exitScene : worldToggle).focus({ preventScroll: true });
 }
-scenicToggle.hidden = false;
-scenicToggle.addEventListener('click', () => setScenic(!root.classList.contains('scenic')));
+document.querySelector('.scenic-toggle').addEventListener('click', () => setScenic(true));
+exitScene.addEventListener('click', () => setScenic(false));
 window.addEventListener('hashchange', () => {
   if (root.classList.contains('scenic')) setScenic(false);
 });
 
-filters.hidden = false;
-for (const button of filters.querySelectorAll('button')) {
-  button.addEventListener('click', () => {
-    const category = button.dataset.filter;
-    for (const option of filters.querySelectorAll('button')) {
-      option.setAttribute('aria-pressed', String(option === button));
-    }
-    let count = 0;
-    for (const card of projects) {
-      card.hidden = category !== 'all' && card.dataset.category !== category;
-      if (!card.hidden) count++;
-    }
-    document.querySelector('[data-filter-status]').textContent = count + (count === 1 ? ' project' : ' projects');
-  });
-}
-
-const lightToggle = document.querySelector('.light-toggle');
-const viewToggle = document.querySelector('.view-toggle');
-function remember(key, value) {
-  try { localStorage.setItem('araxis-' + key, value); } catch {}
-}
 function sky(night) {
   root.dataset.sky = night ? 'night' : 'day';
   lightToggle.setAttribute('aria-pressed', String(night));
-  lightToggle.title = night ? 'Switch to day' : 'Switch to night';
-  lightToggle.querySelector('path').setAttribute('d',night
-    ? 'M10 1h4v4h-4zM10 19h4v4h-4zM1 10h4v4H1zM19 10h4v4h-4zM7 7h10v10H7zM4 4h2v2H4zM18 4h2v2h-2zM4 18h2v2H4zM18 18h2v2h-2z'
-    : 'M10 2a10 10 0 1 0 12 12A9 9 0 0 1 10 2');
   document.dispatchEvent(new Event('skychange'));
 }
 lightToggle.onclick = () => {
   sky(root.dataset.sky !== 'night');
-  remember('sky',root.dataset.sky);
+  try { localStorage.setItem('araxis-sky',root.dataset.sky); } catch {}
+  closeWorldMenu(true);
 };
 sky(root.dataset.sky === 'night');
-function setView(plain) {
-  closeWorldMenu();
-  closeNavigation();
-  root.dataset.view = plain ? 'professional' : 'explore';
-  document.querySelector('.map-link span').textContent = plain ? 'Project index' : 'World map';
-  document.querySelector('#system-map summary span').textContent = plain ? 'Project index' : 'Project atlas';
-  viewToggle.hidden = false;
-  viewToggle.title = plain ? 'Return to the world view' : 'Switch to professional mode';
-  viewToggle.setAttribute('aria-label', plain ? 'Explore the worlds' : 'Professional mode');
-  viewToggle.querySelector('span').textContent = plain ? 'Explore' : 'Professional';
-  document.querySelector('meta[name="theme-color"]').content = getComputedStyle(root).getPropertyValue('--page').trim();
-  document.dispatchEvent(new Event('viewchange'));
-}
-viewToggle.onclick = () => {
-  const active = sections.find(section=>section.getBoundingClientRect().bottom>header.offsetHeight+5);
-  const before = active?.getBoundingClientRect().top;
-  setView(root.dataset.view !== 'professional');
-  if (active && active.id!=='top') window.scrollBy({top:active.getBoundingClientRect().top-before,behavior:'instant'});
-  else if (active) window.scrollTo({top:0,behavior:'instant'});
-  remember('view',root.dataset.view);
-  const url = new URL(location.href);
-  if (url.searchParams.has('view')) {
-    url.searchParams.set('view',root.dataset.view);
-    history.replaceState(history.state, '', url);
-  }
-};
-setView(root.dataset.view === 'professional');
+
 for (const button of document.querySelectorAll('.print-action')) {
   button.hidden = false;
   button.onclick = () => window.print();
 }
-// Build a compact print document from the visible portfolio data, including filtered work.
+// Build a compact print document from the project index and its full case descriptions.
 function preparePrint() {
   document.querySelector('.print-sheet')?.remove();
   const add = (parent,tag,text='') => {
@@ -375,12 +327,13 @@ function preparePrint() {
   add(top,'a','Pavornprat Mokarat · araxis07.github.io').href='https://araxis07.github.io/';
   for(const card of projects) {
     const row = add(work,'section');
+    const detail = document.getElementById(card.querySelector('.project-case-study').dataset.caseStudyOpen);
     const line = add(row,'h2');
     add(line,'a',copy(card,'h3')).href='https://araxis07.github.io/'+card.querySelector('.project-case-study').hash;
-    add(row,'p',copy(card,'.project-copy > p:not(.work-category)'));
-    add(row,'small',values(card,'.tags span').join(' · ')+'   /   ');
+    add(row,'p',copy(detail,'.project-overview'));
+    add(row,'small',values(detail,'.tags span').join(' · ')+'   /   ');
     add(row,'a','Source').href=card.querySelector('.project-source').href;
-    add(row,'small','   /   '+copy(card,'.project-statusline'));
+    add(row,'small','   /   '+copy(detail,'.project-statusline'));
   }
 }
 window.addEventListener('beforeprint',preparePrint);

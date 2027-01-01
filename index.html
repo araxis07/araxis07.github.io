@@ -25,7 +25,6 @@
     <script>
       try {
         const settings = document.documentElement.dataset;
-        if ((new URLSearchParams(location.search).get('view') || localStorage.getItem('araxis-view')) === 'professional') settings.view = 'professional';
         if (localStorage.getItem('araxis-sky') === 'night') settings.sky = 'night';
         const world = localStorage.getItem('araxis-world');
         if (['overworld', 'nether', 'end'].includes(world)) document.documentElement.dataset.world = world;
@@ -61,28 +60,17 @@
     <header class="site-header">
       <nav class="shell nav" aria-label="Main navigation">
         <a class="brand" href="#top" aria-label="Pavornprat Mokarat, home">
-          <img src="assets/pavornprat-icon.png" width="38" height="38" alt="">
+          <img src="assets/pavornprat-icon.png" width="36" height="36" alt="">
           <span>Pavornprat Mokarat</span>
         </a>
-        <button class="nav-toggle stone" type="button" data-nav-toggle aria-expanded="false" aria-controls="nav-menu" aria-label="Open navigation"><span></span></button>
         <div class="nav-menu" id="nav-menu" data-nav-menu>
-          <a href="#top">Home</a>
           <a href="#projects">Projects</a>
-          <a href="#about">About</a>
           <a href="#experience">Experience</a>
-          <a href="#skills">Skills</a>
-          <a href="#education">Education</a>
-          <a href="#telemetry">GitHub</a>
+          <a href="#about">About</a>
           <a href="#contact">Contact</a>
-          <a class="mobile-resume" href="https://canva.link/j33ybwperioom0j">Resume ↗</a>
         </div>
-        <div class="nav-tools">
-          <button type="button" class="view-toggle" aria-label="Professional mode" title="Switch to professional mode" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 7h18v13H3zM8 7V4h8v3M3 12h18M11 12v2h2v-2"/></svg><span>Professional</span></button>
-          <a class="nav-resume stone" href="https://canva.link/j33ybwperioom0j"><i class="item scroll" aria-hidden="true"></i>Resume<i class="out-arrow" aria-hidden="true"></i></a>
-          <button class="world-toggle stone" type="button" aria-expanded="false" aria-controls="world-options" aria-label="Choose world">
-            <i class="item world-icon" aria-hidden="true"></i><span class="chevron" aria-hidden="true"></span>
-          </button>
-        </div>
+        <a class="nav-resume" href="https://canva.link/j33ybwperioom0j" target="_blank" rel="noopener noreferrer">Resume <i class="out-arrow" aria-hidden="true"></i></a>
+        <button class="nav-toggle" type="button" data-nav-toggle aria-expanded="false" aria-controls="nav-menu" aria-label="Open navigation" hidden><span></span></button>
       </nav>
     </header>
     <main id="main-content">
@@ -94,52 +82,38 @@
         </div>
         <div class="hero-content shell">
           <div class="intro">
-            <div class="health" aria-hidden="true"><i class="item heart" aria-hidden="true"></i><i class="item heart" aria-hidden="true"></i><i class="item heart" aria-hidden="true"></i></div>
+            <p class="role">Junior Software Developer</p>
             <h1 id="name">Pavornprat <br>Mokarat</h1>
-            <p class="role">Junior Software Developer<span class="cursor" aria-hidden="true">_</span></p>
             <p class="hero-lead">I’m Aon, a full-stack developer based in Thailand. I build tools for planning trips, managing orders and making sense of data.</p>
             <div class="hero-actions">
-              <a class="button primary" href="#projects"><i class="item pick" aria-hidden="true"></i>View projects</a>
-              <a class="button stone" href="#contact"><i class="item mail" aria-hidden="true"></i>Get in touch</a>
+              <a class="button primary" href="#projects">View projects <span aria-hidden="true">↓</span></a>
+              <a class="hero-email" href="mailto:pavornprat.aa@gmail.com" aria-label="Email Pavornprat at pavornprat.aa@gmail.com"><span class="email-address">pavornprat.aa@gmail.com</span><span class="email-short">Email me <i class="out-arrow" aria-hidden="true"></i></span></a>
             </div>
           </div>
-          <aside class="profile-brief" aria-label="Professional summary">
-            <p class="availability">Open to junior development &amp; IT roles</p>
-            <h2>Full-stack development</h2>
-            <p>Next.js · React · TypeScript · Node.js · PostgreSQL · Supabase</p>
-            <a href="#experience">IT support &amp; teaching experience →</a>
-            <a href="#education">Education &amp; credentials →</a>
-          </aside>
-          <div class="hero-foot">
-            <div class="socials">
-              <button type="button" class="print-action" hidden>Print / Save PDF</button>
-              <a href="https://github.com/araxis07">GitHub <i class="out-arrow" aria-hidden="true"></i></a>
-              <a href="https://www.linkedin.com/in/pavornprat/">LinkedIn <i class="out-arrow" aria-hidden="true"></i></a>
+          <div class="scene-tools" hidden>
+            <button class="world-toggle" type="button" aria-expanded="false" aria-controls="worlds">
+              <i class="item world-icon" aria-hidden="true"></i><span>Overworld</span><i class="chevron" aria-hidden="true"></i>
+            </button>
+            <div id="worlds" class="worlds" role="group" aria-label="Landscape settings" hidden>
+              <button type="button" data-realm="overworld" aria-pressed="true"><i class="item grass" aria-hidden="true"></i>Overworld</button>
+              <button type="button" data-realm="nether" aria-pressed="false"><i class="item magma" aria-hidden="true"></i>Nether</button>
+              <button type="button" data-realm="end" aria-pressed="false"><i class="item crystal" aria-hidden="true"></i>The End</button>
+              <button type="button" class="light-toggle" aria-pressed="false"><span aria-hidden="true">☾</span>Night sky</button>
+              <button type="button" class="scenic-toggle"><span aria-hidden="true">⛶</span>View landscape</button>
             </div>
-            <div class="world-slot">
-              <div class="worlds" id="worlds" role="group" aria-label="Choose world" hidden>
-                <button type="button" data-realm="overworld" aria-pressed="true"><i class="item grass" aria-hidden="true"></i>Overworld</button>
-                <button type="button" data-realm="nether" aria-pressed="false"><i class="item magma" aria-hidden="true"></i>Nether</button>
-                <button type="button" data-realm="end" aria-pressed="false"><i class="item crystal" aria-hidden="true"></i>The End</button>
-              </div>
-            </div>
-            <div class="scene-tools">
-              <button type="button" class="light-toggle stone" aria-label="Night sky" aria-pressed="false" title="Switch to night" hidden><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M10 2a10 10 0 1 0 12 12A9 9 0 0 1 10 2"/></svg></button>
-              <button type="button" class="motion-toggle stone" data-motion-toggle aria-label="Pause animations" aria-pressed="false" hidden><span aria-hidden="true"></span></button>
-              <button type="button" class="scenic-toggle stone" aria-label="View landscape" aria-pressed="false" title="View landscape" hidden><span aria-hidden="true"></span></button>
-            </div>
+            <button type="button" class="motion-toggle" data-motion-toggle aria-label="Pause animations"><span aria-hidden="true"></span></button>
+            <button type="button" class="leave-scene" hidden>Exit landscape <span aria-hidden="true">×</span></button>
           </div>
         </div>
       </section>
       <div class="terrain" aria-hidden="true"></div>
       <div class="chapters">
       <section class="section shell work" id="projects">
-        <div>
-          <div class="work-heading">
-            <h2><i class="item chest" aria-hidden="true"></i>Selected projects</h2>
-            <a class="map-link stone" href="#system-map" aria-controls="system-map"><i class="item compass" aria-hidden="true"></i><span>World map</span></a>
-          </div>
-          <!-- SYSTEM MAP START -->
+        <div class="work-heading">
+          <h2><i class="item chest" aria-hidden="true"></i>Selected projects</h2>
+          <a class="map-link" href="#system-map" aria-controls="system-map"><i class="item compass" aria-hidden="true"></i>World map</a>
+        </div>
+        <!-- SYSTEM MAP START -->
         <details id="system-map" class="system-map-panel">
           <summary><span>Project atlas</span><small>4 branches · 7 projects</small></summary>
           <div class="map-body"><div class="map-tree"><div class="map-branch"><h4>Web Products</h4>
@@ -163,183 +137,95 @@
             </a></li></ul></div></div></div>
         </details>
         <!-- SYSTEM MAP END -->
-          <div class="project-filters" role="group" aria-label="Filter projects" hidden>
-            <button type="button" data-filter="all" aria-pressed="true">All projects</button>
-            <button type="button" data-filter="web" aria-pressed="false">Web products</button>
-            <button type="button" data-filter="travel" aria-pressed="false">Travel</button>
-            <button type="button" data-filter="data" aria-pressed="false">Data</button>
-            <button type="button" data-filter="terminal" aria-pressed="false">Terminal</button>
-          </div>
-          <span class="sr-only" role="status" data-filter-status></span>
-          <div class="projects-grid">
-            <article data-category="travel" class="project-card project-usa">
-              <figure class="roam-preview" aria-label="Roam America screenshots">
-                <div class="project-window lead-visual" id="roam-screens">
-                  <div class="screen screen-home" id="roam-home"><img src="assets/roam-america-home.webp" width="1440" height="960" alt="Roam America discovery page" loading="lazy"></div>
-                  <div class="screen screen-planner" id="roam-planner"><img src="assets/roam-america-planner.webp" width="1440" height="960" alt="Roam America daily itinerary planner" loading="lazy"></div>
-                </div>
-                <figcaption class="preview-controls" hidden>
-                  <div role="group" aria-label="Choose a Roam America screenshot">
-                    <button type="button" aria-controls="roam-home" aria-pressed="true">Home</button>
-                    <button type="button" aria-controls="roam-planner" aria-pressed="false">Daily Planner</button>
-                  </div>
-                </figcaption>
-              </figure>
+        <div class="projects-grid">
+          <article class="project-card project-usa">
+            <a class="project-case-study" href="#case-study-usa" data-case-study-open="case-study-usa" aria-haspopup="dialog" aria-label="Roam America case study">
+              <div class="project-window"><img src="assets/roam-america-home.webp" loading="lazy" decoding="async" alt="Roam America discovery page"></div>
               <div class="project-copy">
-                <p class="work-category">multilingual travel platform</p><h3>Roam America</h3>
-                <p>A five-language travel guide and itinerary planner for all 50 U.S. states, combining curated destination content, route-aware daily planning, offline reading, and optional cloud sharing.</p>
-                <details class="build-notes"><summary>Build notes</summary><ul class="project-highlights">
-                  <li>50 states, 150 places, and 450 credited photos</li>
-                  <li>Five languages and 1,005 prerendered pages</li>
-                  <li>Daily planner, offline saves, and optional cloud trips</li>
-                </ul>
-                </details><div class="tags"><span>React</span><span>TypeScript</span><span>Leaflet</span><span>Supabase</span></div>
-                <div class="project-actions">
-                  <a class="project-link project-case-study" href="#case-study-usa" data-case-study-open="case-study-usa" aria-haspopup="dialog">View case study <span aria-hidden="true">→</span></a>
-                  <a class="project-source" href="https://github.com/araxis07/usa-travel-planner" aria-label="View USA Travel Planner source code on GitHub">Source code <span aria-hidden="true"><i class="out-arrow" aria-hidden="true"></i></span></a>
-                </div>
-                <p class="project-statusline"><span></span>Deployment-ready foundation · public hosting and Supabase setup pending</p>
+                <h3>Roam America</h3>
+                <p>Plan a day-by-day trip across all 50 U.S. states with offline guides in five languages.</p>
+                <span class="tech-line">React · TypeScript · Leaflet · Supabase</span>
               </div>
-            </article>
-            <article data-category="web" class="project-card project-siam">
-              <div class="project-window siam-visual"><img src="assets/siam-reservations.webp" alt="Siam Lux reservation calendar interface" loading="lazy"><small>Reservation calendar</small></div><div class="project-copy">
-                <p class="work-category">full-stack commerce</p><h3>Siam Lux</h3>
-                <p>A multilingual Thai restaurant platform with ordering, reservations, member rewards and tools for restaurant staff.</p>
-                <details class="build-notes"><summary>Build notes</summary><ul class="project-highlights">
-                  <li>Customer and admin product flows</li>
-                  <li>Real database-backed transactions</li>
-                  <li>Playwright E2E and GitHub Actions</li>
-                </ul>
-                </details><div class="tags"><span>Next.js</span><span>TypeScript</span><span>Supabase</span><span>PostgreSQL</span></div>
-                <div class="project-actions">
-                  <a class="project-link project-case-study" href="#case-study-siam" data-case-study-open="case-study-siam" aria-haspopup="dialog">View case study <span aria-hidden="true">→</span></a>
-                  <a class="project-source" href="https://github.com/araxis07/Siam-Luxe" aria-label="View Siam Lux source code on GitHub">Source code <span aria-hidden="true"><i class="out-arrow" aria-hidden="true"></i></span></a>
-                </div>
-                <p class="project-statusline"><span></span>Production-oriented foundation · public deployment pending</p>
-              </div>
-            </article>
-            <article data-category="travel" class="project-card project-japan" id="project-japan-travel" aria-labelledby="japan-travel-name">
-              <a class="japan-cover" href="#case-study-japan-travel" data-case-study-open="case-study-japan-travel" aria-haspopup="dialog" aria-label="View the Japan Travel case study">
-                <img src="assets/japan-travel-home.webp" width="1440" height="801" loading="lazy" decoding="async" alt="Japan Travel’s Thai homepage, with a Kyoto street photograph beside the introduction">
-              </a>
+              <span class="project-link">Case study <span aria-hidden="true">→</span></span>
+            </a>
+            <a class="project-source" href="https://github.com/araxis07/usa-travel-planner" aria-label="Roam America source code on GitHub">Code <i class="out-arrow" aria-hidden="true"></i></a>
+          </article>
+          <article class="project-card project-siam">
+            <a class="project-case-study" href="#case-study-siam" data-case-study-open="case-study-siam" aria-haspopup="dialog" aria-label="Siam Lux case study">
+              <div class="project-window"><img src="assets/cases/siam-checkout.webp" loading="lazy" decoding="async" alt="Siam Lux checkout in Thai"></div>
               <div class="project-copy">
-                <p class="work-category">Travel guides &amp; itinerary planning</p><h3 id="japan-travel-name">Japan Travel</h3>
-                <p>Find your way from the airport to your first hotel, then plan the rest of your trip. Japan Travel pairs guides to all 47 prefectures with searchable street maps and a day-by-day itinerary.</p>
-                <details class="build-notes"><summary>Build notes</summary><ul class="project-highlights">
-                  <li>First-visit guidance and prefecture guides in eight languages</li>
-                  <li>A day-by-day plan for stops and lodging, with private notes and a trip budget</li>
-                  <li>Offline HTML itineraries, calendar export, and JSON backups</li>
-                </ul></details>
-                <div class="tags"><span>Next.js</span><span>React</span><span>TypeScript</span><span>Leaflet</span><span>Three.js</span></div>
-                <div class="project-actions">
-                  <a class="project-link project-case-study" href="#case-study-japan-travel" data-case-study-open="case-study-japan-travel" aria-haspopup="dialog">View case study <span aria-hidden="true">→</span></a>
-                  <a class="project-source" href="https://github.com/araxis07/Website-Japan" aria-label="View Japan Travel source code on GitHub">Source code <span aria-hidden="true"><i class="out-arrow" aria-hidden="true"></i></span></a>
-                </div>
-                <p class="project-statusline">Runs locally · trip plans stay in the browser</p>
+                <h3>Siam Lux</h3>
+                <p>Order Thai dishes, reserve a table and manage orders from a staff dashboard.</p>
+                <span class="tech-line">Next.js · TypeScript · Supabase · PostgreSQL</span>
               </div>
-            </article>
-            <article data-category="web" class="project-card project-ai">
-              <div class="project-window preview-citation"><img src="assets/cases/ai-answer.webp" loading="lazy" alt="AI Knowledge Base · Sample citation"><small>Sample citation</small></div><div class="project-copy">
-                <p class="work-category">document intelligence</p><h3>AI Knowledge Base</h3>
-                <p>A document workspace with role-based access, keyword and vector search, and source citations for AI answers.</p>
-                <details class="build-notes"><summary>Build notes</summary><ul class="project-highlights">
-                  <li>PDF, Markdown, and text ingestion</li>
-                  <li>Vector and full-text hybrid search</li>
-                  <li>Workspace-scoped access with RLS</li>
-                </ul>
-                </details><div class="tags"><span>Next.js</span><span>pgvector</span><span>Supabase</span><span>Playwright</span></div>
-                <div class="project-actions">
-                  <a class="project-link project-case-study" href="#case-study-ai" data-case-study-open="case-study-ai" aria-haspopup="dialog">View case study <span aria-hidden="true">→</span></a>
-                  <a class="project-source" href="https://github.com/araxis07/AI-Knowledge" aria-label="View AI Knowledge Base source code on GitHub">Source code <span aria-hidden="true"><i class="out-arrow" aria-hidden="true"></i></span></a>
-                </div>
-                <p class="project-statusline"><span></span>Provider configuration required for live AI flows</p>
+              <span class="project-link">Case study <span aria-hidden="true">→</span></span>
+            </a>
+            <a class="project-source" href="https://github.com/araxis07/Siam-Luxe" aria-label="Siam Lux source code on GitHub">Code <i class="out-arrow" aria-hidden="true"></i></a>
+          </article>
+          <article class="project-card project-ai">
+            <a class="project-case-study" href="#case-study-ai" data-case-study-open="case-study-ai" aria-haspopup="dialog" aria-label="AI Knowledge Base case study">
+              <div class="project-window"><img src="assets/cases/ai-answer.webp" loading="lazy" decoding="async" alt="AI Knowledge Base · Sample citation"></div>
+              <div class="project-copy">
+                <h3>AI Knowledge Base</h3>
+                <p>Search private documents and check the sources behind each AI answer.</p>
+                <span class="tech-line">Next.js · pgvector · Supabase · Playwright</span>
               </div>
-            </article>
-            <article data-category="terminal" class="project-card project-nexus">
-              <div class="project-window"><img src="assets/cases/nexus-board.webp" loading="lazy" alt="Nexus Tech · Local simulation"><small>Local simulation</small></div><div class="project-copy">
-                <p class="work-category">business simulation</p><h3>Nexus Tech</h3>
-                <p>A terminal-first business simulation where every product, hiring, finance, and strategy decision shapes the future of a growing technology company.</p>
-                <details class="build-notes"><summary>Build notes</summary><ul class="project-highlights">
-                  <li>Deterministic, turn-based simulation</li>
-                  <li>Six campaigns and Empire Mode</li>
-                  <li>SQLite persistence and tested CLI</li>
-                </ul>
-                </details><div class="tags"><span>Python</span><span>Rich</span><span>Typer</span><span>SQLite</span></div>
-                <div class="project-actions">
-                  <a class="project-link project-case-study" href="#case-study-nexus" data-case-study-open="case-study-nexus" aria-haspopup="dialog">View case study <span aria-hidden="true">→</span></a>
-                  <a class="project-source" href="https://github.com/araxis07/Nexus-Tech" aria-label="View Nexus Tech source code on GitHub">Source code <span aria-hidden="true"><i class="out-arrow" aria-hidden="true"></i></span></a>
-                </div>
-                <p class="project-statusline"><span></span>Stable Alpha · local and offline-first</p>
+              <span class="project-link">Case study <span aria-hidden="true">→</span></span>
+            </a>
+            <a class="project-source" href="https://github.com/araxis07/AI-Knowledge" aria-label="AI Knowledge Base source code on GitHub">Code <i class="out-arrow" aria-hidden="true"></i></a>
+          </article>
+          <article class="project-card project-nexus">
+            <a class="project-case-study" href="#case-study-nexus" data-case-study-open="case-study-nexus" aria-haspopup="dialog" aria-label="Nexus Tech case study">
+              <div class="project-window"><img src="assets/cases/nexus-board.webp" loading="lazy" decoding="async" alt="Nexus Tech · Local simulation"></div>
+              <div class="project-copy">
+                <h3>Nexus Tech</h3>
+                <p>Run a tech company in an offline, turn-based business simulation.</p>
+                <span class="tech-line">Python · Rich · Typer · SQLite</span>
               </div>
-            </article>
-            <article data-category="travel" class="project-card project-sakura">
-              <div class="project-window sakura-visual"><img src="assets/cases/sakura-kyoto.webp" width="1400" height="870" alt="Kyoto map from Sakura Trails, © OpenStreetMap contributors" loading="lazy"><small>© OpenStreetMap contributors</small></div><div class="project-copy">
-                <p class="work-category">multilingual travel product</p><h3>Sakura Trails</h3>
-                <p>A local-first Japan travel guide with multilingual discovery, sourced destination content, opt-in maps, private trip planning, and an accessible Three.js landscape.</p>
-                <details class="build-notes"><summary>Build notes</summary><ul class="project-highlights">
-                  <li>Nine regions and 93 destinations</li>
-                  <li>Japanese, English, Thai, and Chinese</li>
-                  <li>Prerendering, Playwright, axe, and CI</li>
-                </ul>
-                </details><div class="tags"><span>React</span><span>TypeScript</span><span>Three.js</span><span>Leaflet</span></div>
-                <div class="project-actions">
-                  <a class="project-link project-case-study" href="#case-study-sakura" data-case-study-open="case-study-sakura" aria-haspopup="dialog">View case study <span aria-hidden="true">→</span></a>
-                  <a class="project-source" href="https://github.com/araxis07/Japan-sakura-trails" aria-label="View Sakura Trails source code on GitHub">Source code <span aria-hidden="true"><i class="out-arrow" aria-hidden="true"></i></span></a>
-                </div>
-                <p class="project-statusline"><span></span>Feature-rich build · production deployment pending</p>
+              <span class="project-link">Case study <span aria-hidden="true">→</span></span>
+            </a>
+            <a class="project-source" href="https://github.com/araxis07/Nexus-Tech" aria-label="Nexus Tech source code on GitHub">Code <i class="out-arrow" aria-hidden="true"></i></a>
+          </article>
+          <article class="project-card project-finance">
+            <a class="project-case-study" href="#case-study-finance" data-case-study-open="case-study-finance" aria-haspopup="dialog" aria-label="Finance Dashboard case study">
+              <div class="project-window"><img src="assets/cases/finance.webp" loading="lazy" decoding="async" alt="Finance Dashboard · Sample data"></div>
+              <div class="project-copy">
+                <h3>Finance Dashboard</h3>
+                <p>Track income and spending by category in a local dashboard with sample imports.</p>
+                <span class="tech-line">Next.js · Tailwind CSS · Zustand · Recharts</span>
               </div>
-            </article>
-            <article data-category="data" class="project-card project-finance">
-              <div class="project-window"><img src="assets/cases/finance.webp" loading="lazy" alt="Finance Dashboard · Sample data"><small>Sample data</small></div><div class="project-copy">
-                <p class="work-category">fintech frontend</p><h3>Finance Dashboard</h3>
-                <p>Track income and spending, inspect transactions by category and preview an import. Entries stay in this browser. File parsing uses sample data.</p>
-                <details class="build-notes"><summary>Build notes</summary><ul class="project-highlights">
-                  <li>Responsive financial overview</li>
-                  <li>Transactions and expense analytics</li>
-                  <li>Local persistence with mocked parsing</li>
-                </ul>
-                </details><div class="tags"><span>Next.js</span><span>Tailwind CSS</span><span>Zustand</span><span>Recharts</span></div>
-                <div class="project-actions">
-                  <a class="project-link project-case-study" href="#case-study-finance" data-case-study-open="case-study-finance" aria-haspopup="dialog">View case study <span aria-hidden="true">→</span></a>
-                  <a class="project-source" href="https://github.com/araxis07/finance-dashboard" aria-label="View Finance Dashboard source code on GitHub">Source code <span aria-hidden="true"><i class="out-arrow" aria-hidden="true"></i></span></a>
-                </div>
-                <p class="project-statusline"><span></span>Frontend MVP · OCR and backend integration planned</p>
+              <span class="project-link">Case study <span aria-hidden="true">→</span></span>
+            </a>
+            <a class="project-source" href="https://github.com/araxis07/finance-dashboard" aria-label="Finance Dashboard source code on GitHub">Code <i class="out-arrow" aria-hidden="true"></i></a>
+          </article>
+          <article class="project-card project-japan-travel" id="project-japan-travel">
+            <a class="project-case-study" href="#case-study-japan-travel" data-case-study-open="case-study-japan-travel" aria-haspopup="dialog" aria-label="Japan Travel case study">
+              <div class="project-window"><img src="assets/japan-travel-home.webp" loading="lazy" decoding="async" alt="Japan Travel’s Thai homepage, with a Kyoto street photograph beside the introduction"></div>
+              <div class="project-copy">
+                <h3 id="japan-travel-name">Japan Travel</h3>
+                <p>Explore all 47 prefectures and export an itinerary for offline use.</p>
+                <span class="tech-line">Next.js · React · TypeScript · Leaflet · Three.js</span>
               </div>
-            </article>
-          </div>
-        
+              <span class="project-link">Case study <span aria-hidden="true">→</span></span>
+            </a>
+            <a class="project-source" href="https://github.com/araxis07/Website-Japan" aria-label="Japan Travel source code on GitHub">Code <i class="out-arrow" aria-hidden="true"></i></a>
+          </article>
+          <article class="project-card project-sakura">
+            <a class="project-case-study" href="#case-study-sakura" data-case-study-open="case-study-sakura" aria-haspopup="dialog" aria-label="Sakura Trails case study">
+              <div class="project-window"><img src="assets/cases/sakura-kyoto.webp" loading="lazy" decoding="async" alt="Kyoto map from Sakura Trails, © OpenStreetMap contributors"><small>© OpenStreetMap contributors</small></div>
+              <div class="project-copy">
+                <h3>Sakura Trails</h3>
+                <p>Explore 93 destinations in Japan and plan a trip on an interactive map.</p>
+                <span class="tech-line">React · TypeScript · Three.js · Leaflet</span>
+              </div>
+              <span class="project-link">Case study <span aria-hidden="true">→</span></span>
+            </a>
+            <a class="project-source" href="https://github.com/araxis07/Japan-sakura-trails" aria-label="Sakura Trails source code on GitHub">Code <i class="out-arrow" aria-hidden="true"></i></a>
+          </article>
         </div>
       </section>
 
-<section class="section shell" id="about">
-        <div class="section-heading">
-          <h2><i class="item pack" aria-hidden="true"></i>About me</h2>
-        </div>
-        <div class="about-grid">
-          <div class="about-copy">
-            <div class="byline">
-              <img src="assets/pavornprat.jpg" width="64" height="64" loading="lazy" alt="">
-              <div><strong>Pavornprat Mokarat</strong><a href="https://github.com/araxis07/araxis07">GitHub profile <i class="out-arrow" aria-hidden="true"></i></a></div>
-            </div>
-            <p class="availability">Open to junior development &amp; IT roles</p>
-            <p>I’m an early-career software developer with a B.Sc. in Information Technology from Thai-Nichi Institute of Technology. I enjoy turning complex requirements into products that feel clear to users and remain maintainable for developers.</p>
-            <p>My experience spans IT operations, classroom support, full-stack product development, data-rich interfaces, testing, and continuous integration. I returned to Thailand after a year of studying Japanese in Tokyo.</p>
-          <p>I work across frontend interfaces, backend APIs, and data visualization, with attention to accessibility and secure application workflows.</p></div>
-          <aside class="principle-card">
-            <span class="card-kicker">WORKING PRINCIPLE</span>
-            <blockquote>“Understand the problem deeply, communicate clearly, and build something that creates real value.”</blockquote>
-            <div class="coordinate-row"><span>Based in</span><strong>Thailand</strong></div>
-            <div class="coordinate-row"><span>From</span><strong>Bangkok, Thailand</strong></div>
-            <div class="coordinate-row"><span>Focus</span><strong>Full-stack development</strong></div>
-            <div class="beyond"><h3>Beyond engineering</h3>
-              <p>I study finance, economics and business analytics. I explore those interests through the transaction charts in <a href="#case-study-finance" data-case-study-open="case-study-finance">Finance Dashboard</a> and the company decisions in <a href="#case-study-nexus" data-case-study-open="case-study-nexus">Nexus Tech</a>.</p>
-              <a class="text-link" href="#credentials">Finance and analytics courses · BUS601, BUS607, BUS610</a>
-            </div>
-          </aside>
-        </div>
-      </section>
-
-<section class="section shell" id="experience">
+      <section class="section shell" id="experience">
         <div class="section-heading">
           <h2><i class="item sword" aria-hidden="true"></i>Experience</h2>
         </div>
@@ -371,9 +257,41 @@
         </div>
       </section>
 
-<section class="section shell" id="skills">
+      <section class="section shell" id="about">
         <div class="section-heading">
-          <h2><i class="item tools" aria-hidden="true"></i>Tools I work with</h2>
+          <h2><i class="item pack" aria-hidden="true"></i>About me</h2>
+        </div>
+        <div class="about-grid">
+          <div class="about-copy">
+            <div class="byline">
+              <img src="assets/pavornprat.jpg" width="64" height="64" loading="lazy" alt="">
+              <div><strong>Pavornprat Mokarat</strong><a href="https://github.com/araxis07/araxis07">GitHub profile <i class="out-arrow" aria-hidden="true"></i></a></div>
+            </div>
+            <p class="availability">Open to junior development &amp; IT roles</p>
+            <p>I’m an early-career software developer with a B.Sc. in Information Technology from Thai-Nichi Institute of Technology. I enjoy turning complex requirements into products that feel clear to users and remain maintainable for developers.</p>
+            <p>My experience spans IT operations, classroom support, full-stack product development, data-rich interfaces, testing, and continuous integration. I returned to Thailand after a year of studying Japanese in Tokyo.</p>
+            <p>I work across frontend interfaces, backend APIs, and data visualization, with attention to accessibility and secure application workflows.</p>
+          </div>
+          <aside class="principle-card">
+            <div class="profile-links"><a href="#skills">Technical skills ↓</a><a href="#education">Education &amp; credentials ↓</a><a href="#telemetry">GitHub activity ↓</a></div>
+            <details><summary>Background &amp; working principle</summary>
+            <span class="card-kicker">WORKING PRINCIPLE</span>
+            <blockquote>“Understand the problem deeply, communicate clearly, and build something that creates real value.”</blockquote>
+            <div class="coordinate-row"><span>Based in</span><strong>Thailand</strong></div>
+            <div class="coordinate-row"><span>From</span><strong>Bangkok, Thailand</strong></div>
+            <div class="coordinate-row"><span>Focus</span><strong>Full-stack development</strong></div>
+            </details>
+            <div class="beyond"><h3>Beyond engineering</h3>
+              <p>I study finance, economics and business analytics. I explore those interests through the transaction charts in <a href="#case-study-finance" data-case-study-open="case-study-finance">Finance Dashboard</a> and the company decisions in <a href="#case-study-nexus" data-case-study-open="case-study-nexus">Nexus Tech</a>.</p>
+              <a class="text-link" href="#credentials">Finance and analytics courses · BUS601, BUS607, BUS610</a>
+            </div>
+          </aside>
+        </div>
+      </section>
+
+      <section class="section shell" id="skills">
+        <div class="section-heading">
+          <h2><i class="item tools" aria-hidden="true"></i>Technical skills</h2>
         </div>
 
         <div class="skills-layout">
@@ -385,16 +303,19 @@
               <span>Next.js</span><span>React</span><span>TypeScript</span><span>Node.js</span><span>PostgreSQL</span><span>Supabase</span><span>Tailwind CSS</span>
             </div>
           </div>
+
           <div class="skill-groups">
             <article class="skill-group"><span>01</span><div><h3>Frontend</h3><p>Next.js · React · TypeScript · JavaScript · Tailwind CSS</p></div></article>
             <article class="skill-group"><span>02</span><div><h3>Backend &amp; Data</h3><p>Node.js · Supabase · PostgreSQL · SQL · Python · REST APIs</p></div></article>
             <article class="skill-group"><span>03</span><div><h3>Quality &amp; Delivery</h3><p>Playwright · Git · GitHub Actions · CI/CD · Postman</p></div></article>
             <article class="skill-group"><span>04</span><div><h3>Languages &amp; Exploration</h3><p>Python · Ruby</p><p class="learning-note">Currently learning: Go · Rust · scalable backend patterns</p></div></article>
-          <article class="skill-group"><span>05</span><div><h3>Platform &amp; Workflow</h3><p>GitHub · GitHub Actions · CI/CD pipelines · Docker · Vite</p></div></article><article class="skill-group"><span>06</span><div><h3>Data Foundations</h3><p>MySQL · SQLite · pgvector · database-backed workflows</p></div></article></div>
+            <article class="skill-group"><span>05</span><div><h3>Platform &amp; Workflow</h3><p>GitHub · GitHub Actions · CI/CD pipelines · Docker · Vite</p></div></article>
+            <article class="skill-group"><span>06</span><div><h3>Data Foundations</h3><p>MySQL · SQLite · pgvector · database-backed workflows</p></div></article>
+          </div>
         </div>
       </section>
 
-<section class="section shell" id="education">
+      <section class="section shell" id="education">
         <div class="section-heading">
           <h2><i class="item book" aria-hidden="true"></i>Education &amp; credentials</h2>
         </div>
@@ -447,14 +368,15 @@
         </div>
       </section>
 
-<section class="section shell telemetry-section" id="telemetry" aria-labelledby="telemetry-title">
-<div class="section-heading"><h2 id="telemetry-title"><i class="item gem" aria-hidden="true"></i>GitHub activity</h2><p class="section-intro">Public repository snapshot, 31 December 2026.</p></div>
-<div class="telemetry-layout">
- <div class="telemetry-overview"><p class="card-kicker">PUBLIC REPOSITORY SNAPSHOT</p><dl class="telemetry-stats"><div><dt>63</dt><dd>public repositories</dd></div><div><dt>12</dt><dd>primary languages</dd></div><div><dt>19</dt><dd>public PRs authored</dd></div><div><dt>1</dt><dd>repository stars</dd></div><div><dt>16</dt><dd>merged public PRs</dd></div><div><dt>631</dt><dd>public commits in 2026</dd></div></dl><p class="telemetry-caption">Snapshot / <time datetime="2026-12-31">2026-12-31</time></p><a class="text-link" href="https://github.com/araxis07?tab=repositories" target="_blank" rel="noreferrer">Explore all repositories <span aria-hidden="true"><i class="out-arrow" aria-hidden="true"></i></span></a></div>
- <div class="telemetry-chart"><div class="chart-heading"><h3>Primary languages</h3><span>REPOSITORIES / SHARE</span></div><ul class="language-list"><li class="language-item"><span class="language-name">JavaScript</span><span class="language-track" aria-hidden="true"><span style="--bar-size:100.000%"></span></span><span class="language-value">22 <small>/ 34.9%</small></span></li><li class="language-item"><span class="language-name">TypeScript</span><span class="language-track" aria-hidden="true"><span style="--bar-size:63.636%"></span></span><span class="language-value">14 <small>/ 22.2%</small></span></li><li class="language-item"><span class="language-name">HTML</span><span class="language-track" aria-hidden="true"><span style="--bar-size:36.364%"></span></span><span class="language-value">8 <small>/ 12.7%</small></span></li><li class="language-item"><span class="language-name">CSS</span><span class="language-track" aria-hidden="true"><span style="--bar-size:27.273%"></span></span><span class="language-value">6 <small>/ 9.5%</small></span></li><li class="language-item"><span class="language-name">Python</span><span class="language-track" aria-hidden="true"><span style="--bar-size:22.727%"></span></span><span class="language-value">5 <small>/ 7.9%</small></span></li><li class="language-item"><span class="language-name">Rust</span><span class="language-track" aria-hidden="true"><span style="--bar-size:9.091%"></span></span><span class="language-value">2 <small>/ 3.2%</small></span></li><li class="language-item"><span class="language-name">C</span><span class="language-track" aria-hidden="true"><span style="--bar-size:4.545%"></span></span><span class="language-value">1 <small>/ 1.6%</small></span></li><li class="language-item"><span class="language-name">C#</span><span class="language-track" aria-hidden="true"><span style="--bar-size:4.545%"></span></span><span class="language-value">1 <small>/ 1.6%</small></span></li><li class="language-item"><span class="language-name">Go</span><span class="language-track" aria-hidden="true"><span style="--bar-size:4.545%"></span></span><span class="language-value">1 <small>/ 1.6%</small></span></li><li class="language-item"><span class="language-name">Java</span><span class="language-track" aria-hidden="true"><span style="--bar-size:4.545%"></span></span><span class="language-value">1 <small>/ 1.6%</small></span></li><li class="language-item"><span class="language-name">PHP</span><span class="language-track" aria-hidden="true"><span style="--bar-size:4.545%"></span></span><span class="language-value">1 <small>/ 1.6%</small></span></li><li class="language-item"><span class="language-name">Ruby</span><span class="language-track" aria-hidden="true"><span style="--bar-size:4.545%"></span></span><span class="language-value">1 <small>/ 1.6%</small></span></li></ul></div>
-</div>
-<p class="source-note">Each repository counts once under its primary language. Commit counts use GitHub’s public commit search. <a href="https://github.com/araxis07/araxis07/blob/main/data/github-stats.json" target="_blank" rel="noreferrer">Source &amp; counting definitions <i class="out-arrow" aria-hidden="true"></i></a></p>
-</section>
+      <details class="shell telemetry-section" id="telemetry">
+        <summary><span id="telemetry-title">GitHub activity</span></summary>
+        <div class="section-heading"><p class="section-intro">Public repository snapshot, 31 December 2026.</p></div>
+        <div class="telemetry-layout">
+          <div class="telemetry-overview"><p class="card-kicker">PUBLIC REPOSITORY SNAPSHOT</p><dl class="telemetry-stats"><div><dt>63</dt><dd>public repositories</dd></div><div><dt>12</dt><dd>primary languages</dd></div><div><dt>19</dt><dd>public PRs authored</dd></div><div><dt>1</dt><dd>repository stars</dd></div><div><dt>16</dt><dd>merged public PRs</dd></div><div><dt>631</dt><dd>public commits in 2026</dd></div></dl><p class="telemetry-caption">Snapshot / <time datetime="2026-12-31">2026-12-31</time></p><a class="text-link" href="https://github.com/araxis07?tab=repositories" target="_blank" rel="noreferrer">Explore all repositories <span aria-hidden="true"><i class="out-arrow" aria-hidden="true"></i></span></a></div>
+          <div class="telemetry-chart"><div class="chart-heading"><h3>Primary languages</h3><span>REPOSITORIES / SHARE</span></div><ul class="language-list"><li class="language-item"><span class="language-name">JavaScript</span><span class="language-track" aria-hidden="true"><span style="--bar-size:100.000%"></span></span><span class="language-value">22 <small>/ 34.9%</small></span></li><li class="language-item"><span class="language-name">TypeScript</span><span class="language-track" aria-hidden="true"><span style="--bar-size:63.636%"></span></span><span class="language-value">14 <small>/ 22.2%</small></span></li><li class="language-item"><span class="language-name">HTML</span><span class="language-track" aria-hidden="true"><span style="--bar-size:36.364%"></span></span><span class="language-value">8 <small>/ 12.7%</small></span></li><li class="language-item"><span class="language-name">CSS</span><span class="language-track" aria-hidden="true"><span style="--bar-size:27.273%"></span></span><span class="language-value">6 <small>/ 9.5%</small></span></li><li class="language-item"><span class="language-name">Python</span><span class="language-track" aria-hidden="true"><span style="--bar-size:22.727%"></span></span><span class="language-value">5 <small>/ 7.9%</small></span></li><li class="language-item"><span class="language-name">Rust</span><span class="language-track" aria-hidden="true"><span style="--bar-size:9.091%"></span></span><span class="language-value">2 <small>/ 3.2%</small></span></li><li class="language-item"><span class="language-name">C</span><span class="language-track" aria-hidden="true"><span style="--bar-size:4.545%"></span></span><span class="language-value">1 <small>/ 1.6%</small></span></li><li class="language-item"><span class="language-name">C#</span><span class="language-track" aria-hidden="true"><span style="--bar-size:4.545%"></span></span><span class="language-value">1 <small>/ 1.6%</small></span></li><li class="language-item"><span class="language-name">Go</span><span class="language-track" aria-hidden="true"><span style="--bar-size:4.545%"></span></span><span class="language-value">1 <small>/ 1.6%</small></span></li><li class="language-item"><span class="language-name">Java</span><span class="language-track" aria-hidden="true"><span style="--bar-size:4.545%"></span></span><span class="language-value">1 <small>/ 1.6%</small></span></li><li class="language-item"><span class="language-name">PHP</span><span class="language-track" aria-hidden="true"><span style="--bar-size:4.545%"></span></span><span class="language-value">1 <small>/ 1.6%</small></span></li><li class="language-item"><span class="language-name">Ruby</span><span class="language-track" aria-hidden="true"><span style="--bar-size:4.545%"></span></span><span class="language-value">1 <small>/ 1.6%</small></span></li></ul></div>
+        </div>
+        <p class="source-note">Each repository counts once under its primary language. Commit counts use GitHub’s public commit search. <a href="https://github.com/araxis07/araxis07/blob/main/data/github-stats.json" target="_blank" rel="noreferrer">Source &amp; counting definitions <i class="out-arrow" aria-hidden="true"></i></a></p>
+      </details>
 
       </div>
       <section class="contact-section" id="contact">
@@ -462,29 +384,31 @@
           <h2><i class="item mail" aria-hidden="true"></i>Get in touch</h2>
           <p>I’m interested in junior software development and IT opportunities where I can contribute, keep learning, and grow with a strong engineering team.</p>
           <div class="contact-actions">
-            <button type="button" class="button button-ghost print-action" hidden>Print / Save PDF</button>
-            <a class="button button-light" href="mailto:pavornprat.aa@gmail.com">pavornprat.aa@gmail.com <span aria-hidden="true"><i class="out-arrow" aria-hidden="true"></i></span></a>
-            <a class="button button-ghost" href="https://www.linkedin.com/in/pavornprat/" target="_blank" rel="noreferrer">LinkedIn <span aria-hidden="true"><i class="out-arrow" aria-hidden="true"></i></span></a>
-          <a class="button button-ghost" href="https://canva.link/j33ybwperioom0j" target="_blank" rel="noreferrer">View resume <span aria-hidden="true"><i class="out-arrow" aria-hidden="true"></i></span></a><a class="button button-ghost" href="https://github.com/araxis07" target="_blank" rel="noreferrer">GitHub <span aria-hidden="true"><i class="out-arrow" aria-hidden="true"></i></span></a></div>
+            <a class="email-link" href="mailto:pavornprat.aa@gmail.com">pavornprat.aa@gmail.com <span aria-hidden="true"><i class="out-arrow" aria-hidden="true"></i></span></a>
+            <a class="contact-link" href="https://www.linkedin.com/in/pavornprat/" target="_blank" rel="noreferrer">LinkedIn <span aria-hidden="true"><i class="out-arrow" aria-hidden="true"></i></span></a>
+            <a class="contact-link" href="https://canva.link/j33ybwperioom0j" target="_blank" rel="noreferrer">View resume <span aria-hidden="true"><i class="out-arrow" aria-hidden="true"></i></span></a>
+            <a class="contact-link" href="https://github.com/araxis07" target="_blank" rel="noreferrer">GitHub <span aria-hidden="true"><i class="out-arrow" aria-hidden="true"></i></span></a>
+          </div>
           <div class="contact-footer">
             <p>「新しい経験を通して、自分の可能性を広げていきたい。」</p>
             <span>© <span data-year></span> Pavornprat Mokarat</span>
+            <button type="button" class="print-action" hidden>Print / Save PDF</button>
             <a class="back-to-top" href="#top">Back to top ↑</a>
           </div>
         </div>
       </section>
 
-<dialog class="case-study-dialog" id="case-study-siam" aria-labelledby="case-study-siam-title">
+        <dialog class="case-study-dialog" id="case-study-siam" aria-labelledby="case-study-siam-title">
           <div class="case-study-shell">
             <div class="case-bar"><span>Siam Lux</span><form method="dialog"><button class="dialog-close" value="close" aria-label="Close Siam Lux case study">×</button></form></div>
             <header class="case-study-header">
               <div>
-                <p class="case-study-kicker">01 / FULL-STACK COMMERCE</p>
+                <p class="case-study-kicker">FULL-STACK COMMERCE</p>
                 <h2 id="case-study-siam-title">Siam Lux</h2>
                 <p>A premium multilingual restaurant product built across customer, member, and admin workflows.</p>
               </div>
-              
             </header>
+            <div class="tags"><span>Next.js</span><span>TypeScript</span><span>Supabase</span><span>PostgreSQL</span></div>
             <div class="case-study-metrics" aria-label="Siam Lux project summary">
               <div><span>ROLE</span><strong>Independent full-stack developer</strong></div>
               <div><span>SCOPE</span><strong>Customer + admin product</strong></div>
@@ -500,6 +424,17 @@
               <figure><img src="assets/siam-reservations.webp" alt="Siam Lux reservation calendar page" loading="lazy" decoding="async"><figcaption>Reservation calendar · automated visual test snapshot</figcaption></figure>
               <figure><img src="assets/siam-gift-cards.webp" alt="Siam Lux gift card page" loading="lazy" decoding="async"><figcaption>Gift cards · automated visual test snapshot</figcaption></figure>
             </div>
+            <details class="build-notes">
+              <summary>Build notes</summary>
+              <p class="work-category">full-stack commerce</p>
+              <p class="project-overview">A multilingual Thai restaurant platform with ordering, reservations, member rewards and tools for restaurant staff.</p>
+              <ul class="project-highlights">
+                  <li>Customer and admin product flows</li>
+                  <li>Real database-backed transactions</li>
+                  <li>Playwright E2E and GitHub Actions</li>
+                </ul>
+              <p class="project-statusline">Production-oriented foundation · public deployment pending</p>
+            </details>
             <section class="engineering" aria-label="Engineering notes">
               <h3>Architecture</h3>
               <ol class="architecture"><li>Menu &amp; cart</li><li>Checkout</li><li>PostgreSQL</li><li>Admin workspace</li></ol>
@@ -522,12 +457,12 @@
             <div class="case-bar"><span>AI Knowledge Base</span><form method="dialog"><button class="dialog-close" value="close" aria-label="Close AI Knowledge Base case study">×</button></form></div>
             <header class="case-study-header">
               <div>
-                <p class="case-study-kicker">02 / DOCUMENT INTELLIGENCE</p>
+                <p class="case-study-kicker">DOCUMENT INTELLIGENCE</p>
                 <h2 id="case-study-ai-title">AI Knowledge Base</h2>
                 <p>A private workspace for document ingestion, hybrid retrieval, and grounded AI answers with visible citations.</p>
               </div>
-              
             </header>
+            <div class="tags"><span>Next.js</span><span>pgvector</span><span>Supabase</span><span>Playwright</span></div>
             <div class="case-study-metrics" aria-label="AI Knowledge Base project summary">
               <div><span>ARCHITECTURE</span><strong>Modular monolith</strong></div>
               <div><span>ACCESS</span><strong>Four workspace roles</strong></div>
@@ -539,6 +474,17 @@
               <section><h3>Engineering approach</h3><p>Next.js handles the application shell and server workflows. Supabase provides Auth, Storage, Realtime, PostgreSQL, and row-level security, while pgvector and full-text search support hybrid retrieval.</p></section>
               <section><h3>Delivered</h3><ul><li>PDF, Markdown, and plain-text ingestion</li><li>Grounded Q&amp;A with document citations</li><li>Workspace roles, activity logs, health checks, and CI</li></ul></section>
             </div>
+            <details class="build-notes">
+              <summary>Build notes</summary>
+              <p class="work-category">document intelligence</p>
+              <p class="project-overview">A document workspace with role-based access, keyword and vector search, and source citations for AI answers.</p>
+              <ul class="project-highlights">
+                  <li>PDF, Markdown, and text ingestion</li>
+                  <li>Vector and full-text hybrid search</li>
+                  <li>Workspace-scoped access with RLS</li>
+                </ul>
+              <p class="project-statusline">Provider configuration required for live AI flows</p>
+            </details>
             <section class="engineering" aria-label="Engineering notes">
               <h3>Architecture</h3>
               <ol class="architecture"><li>Document upload</li><li>Text chunks</li><li>Hybrid search</li><li>Cited answer</li></ol>
@@ -561,12 +507,12 @@
             <div class="case-bar"><span>Nexus Tech</span><form method="dialog"><button class="dialog-close" value="close" aria-label="Close Nexus Tech case study">×</button></form></div>
             <header class="case-study-header">
               <div>
-                <p class="case-study-kicker">03 / BUSINESS SIMULATION</p>
+                <p class="case-study-kicker">BUSINESS SIMULATION</p>
                 <h2 id="case-study-nexus-title">Nexus Tech</h2>
                 <p>A deterministic, terminal-first management simulation about building and scaling a software company.</p>
               </div>
-              
             </header>
+            <div class="tags"><span>Python</span><span>Rich</span><span>Typer</span><span>SQLite</span></div>
             <div class="case-study-metrics" aria-label="Nexus Tech project summary">
               <div><span>STATUS</span><strong>Stable Alpha</strong></div>
               <div><span>CONTENT</span><strong>Six featured campaigns</strong></div>
@@ -578,6 +524,17 @@
               <section><h3>Engineering approach</h3><p>Python powers a deterministic simulation core, Rich and Typer provide the terminal interface, SQLite stores compatible saves, and JSON keeps scenario content separate from game logic.</p></section>
               <section><h3>Delivered</h3><ul><li>Turn-based company, product, market, team, and finance systems</li><li>Offline saves, authored endings, archive progression, and Empire Mode</li><li>Reusable scenarios, templates, rival archetypes, and automated CI</li></ul></section>
             </div>
+            <details class="build-notes">
+              <summary>Build notes</summary>
+              <p class="work-category">business simulation</p>
+              <p class="project-overview">A terminal-first business simulation where every product, hiring, finance, and strategy decision shapes the future of a growing technology company.</p>
+              <ul class="project-highlights">
+                  <li>Deterministic, turn-based simulation</li>
+                  <li>Six campaigns and Empire Mode</li>
+                  <li>SQLite persistence and tested CLI</li>
+                </ul>
+              <p class="project-statusline">Stable Alpha · local and offline-first</p>
+            </details>
             <section class="engineering" aria-label="Engineering notes">
               <h3>Architecture</h3>
               <ol class="architecture"><li>Player action</li><li>Turn simulation</li><li>SQLite save</li><li>CLI or 2D view</li></ol>
@@ -599,12 +556,12 @@
             <div class="case-bar"><span>Finance Dashboard</span><form method="dialog"><button class="dialog-close" value="close" aria-label="Close Finance Dashboard case study">×</button></form></div>
             <header class="case-study-header">
               <div>
-                <p class="case-study-kicker">04 / FINTECH FRONTEND</p>
+                <p class="case-study-kicker">FINTECH FRONTEND</p>
                 <h2 id="case-study-finance-title">Finance Dashboard</h2>
                 <p>A responsive personal-finance interface for transactions, category insights, and a document upload preview.</p>
               </div>
-              
             </header>
+            <div class="tags"><span>Next.js</span><span>Tailwind CSS</span><span>Zustand</span><span>Recharts</span></div>
             <div class="case-study-metrics" aria-label="Finance Dashboard project summary">
               <div><span>SCOPE</span><strong>Frontend MVP</strong></div>
               <div><span>STATE</span><strong>Zustand + local storage</strong></div>
@@ -616,6 +573,17 @@
               <section><h3>Engineering approach</h3><p>Next.js provides the application structure, Tailwind CSS supports responsive presentation, Zustand manages client state, and Recharts communicates expense patterns.</p></section>
               <section><h3>Delivered</h3><ul><li>Balance, income, and expense overview</li><li>Transaction management and category analytics</li><li>PDF, spreadsheet, and image upload preparation</li></ul></section>
             </div>
+            <details class="build-notes">
+              <summary>Build notes</summary>
+              <p class="work-category">fintech frontend</p>
+              <p class="project-overview">Track income and spending, inspect transactions by category and preview an import. Entries stay in this browser. File parsing uses sample data.</p>
+              <ul class="project-highlights">
+                  <li>Responsive financial overview</li>
+                  <li>Transactions and expense analytics</li>
+                  <li>Local persistence with mocked parsing</li>
+                </ul>
+              <p class="project-statusline">Frontend MVP · OCR and backend integration planned</p>
+            </details>
             <section class="engineering" aria-label="Engineering notes">
               <h3>Architecture</h3>
               <ol class="architecture"><li>Transaction form</li><li>Zustand store</li><li>Browser storage</li><li>Charts &amp; ledger</li></ol>
@@ -638,12 +606,12 @@
             <div class="case-bar"><span>Sakura Trails</span><form method="dialog"><button class="dialog-close" value="close" aria-label="Close Sakura Trails case study">×</button></form></div>
             <header class="case-study-header">
               <div>
-                <p class="case-study-kicker">05 / MULTILINGUAL TRAVEL PRODUCT</p>
+                <p class="case-study-kicker">MULTILINGUAL TRAVEL PRODUCT</p>
                 <h2 id="case-study-sakura-title">Sakura Trails</h2>
                 <p>A local-first Japan travel guide that combines multilingual editorial content, private trip planning, opt-in maps, and an accessible 3D experience.</p>
               </div>
-              
             </header>
+            <div class="tags"><span>React</span><span>TypeScript</span><span>Three.js</span><span>Leaflet</span></div>
             <div class="case-study-metrics" aria-label="Sakura Trails project summary">
               <div><span>CONTENT</span><strong>93 destinations</strong></div>
               <div><span>LOCALIZATION</span><strong>Four languages</strong></div>
@@ -655,6 +623,17 @@
               <section><h3>Engineering approach</h3><p>React and TypeScript power the interface; Vite, server rendering, and esbuild produce localized static pages; Three.js creates the seasonal landscape; Leaflet and OpenStreetMap provide consent-based maps.</p></section>
               <section><h3>Delivered</h3><ul><li>Nine regions, 93 destinations, and nine suggested journeys</li><li>Search, filters, bookmarks, trip planning, sharing, and validated backups</li><li>Responsive images, accessibility checks, Playwright coverage, and CI</li></ul></section>
             </div>
+            <details class="build-notes">
+              <summary>Build notes</summary>
+              <p class="work-category">multilingual travel product</p>
+              <p class="project-overview">A local-first Japan travel guide with multilingual discovery, sourced destination content, opt-in maps, private trip planning, and an accessible Three.js landscape.</p>
+              <ul class="project-highlights">
+                  <li>Nine regions and 93 destinations</li>
+                  <li>Japanese, English, Thai, and Chinese</li>
+                  <li>Prerendering, Playwright, axe, and CI</li>
+                </ul>
+              <p class="project-statusline">Feature-rich build · production deployment pending</p>
+            </details>
             <section class="engineering" aria-label="Engineering notes">
               <h3>Architecture</h3>
               <ol class="architecture"><li>Regional guide</li><li>Selected places</li><li>Local itinerary</li><li>Backup or share</li></ol>
@@ -676,12 +655,12 @@
             <div class="case-bar"><span>Roam America</span><form method="dialog"><button class="dialog-close" value="close" aria-label="Close USA Travel Planner case study">×</button></form></div>
             <header class="case-study-header">
               <div>
-                <p class="case-study-kicker">06 / MULTILINGUAL TRAVEL PLATFORM</p>
+                <p class="case-study-kicker">MULTILINGUAL TRAVEL PLATFORM</p>
                 <h2 id="case-study-usa-title">Roam America · USA Travel Planner</h2>
                 <p>A five-language guide and itinerary planner for exploring all 50 U.S. states through curated destination content, interactive discovery, and local-first trip planning.</p>
               </div>
-              
             </header>
+            <div class="tags"><span>React</span><span>TypeScript</span><span>Leaflet</span><span>Supabase</span></div>
             <div class="case-study-metrics" aria-label="USA Travel Planner project summary">
               <div><span>CONTENT</span><strong>50 states · 150 places</strong></div>
               <div><span>LOCALIZATION</span><strong>Five languages</strong></div>
@@ -693,10 +672,21 @@
               <section><h3>Engineering approach</h3><p>React 19 and TypeScript power the interface; Vite produces localized static pages; Leaflet supports maps; browser storage and a service worker enable local-first planning; optional Supabase services add account copies and expiring shared snapshots.</p></section>
               <section><h3>Delivered</h3><ul><li>50 state guides, 150 place profiles, and 450 credited local photographs</li><li>Search, filters, favorites, comparison, route-aware daily planning, backups, printing, and offline reading</li><li>Five-language interfaces, optional cloud sharing, a local Content Studio, Playwright, axe, and CI</li></ul></section>
             </div>
-            <div class="case-study-gallery" aria-label="Verified Roam America interface screenshots">
-              <figure><img src="assets/roam-america-home.webp" alt="Roam America discovery homepage with Monument Valley hero and trip search controls" loading="lazy" decoding="async"><figcaption>Discovery homepage · captured from Roam America v3</figcaption></figure>
-              <figure><img src="assets/roam-america-planner.webp" alt="Roam America daily planner with California activities and route controls" loading="lazy" decoding="async"><figcaption>Daily itinerary workspace · captured from Roam America v3</figcaption></figure>
+            <div id="roam-screens" class="case-study-gallery" aria-label="Verified Roam America interface screenshots">
+              <figure id="roam-home"><img src="assets/roam-america-home.webp" alt="Roam America discovery homepage with Monument Valley hero and trip search controls" loading="lazy" decoding="async"><figcaption>Discovery homepage · captured from Roam America v3</figcaption></figure>
+              <figure id="roam-planner"><img src="assets/roam-america-planner.webp" alt="Roam America daily planner with California activities and route controls" loading="lazy" decoding="async"><figcaption>Daily itinerary workspace · captured from Roam America v3</figcaption></figure>
             </div>
+            <details class="build-notes">
+              <summary>Build notes</summary>
+              <p class="work-category">multilingual travel platform</p>
+              <p class="project-overview">A five-language travel guide and itinerary planner for all 50 U.S. states, combining curated destination content, route-aware daily planning, offline reading, and optional cloud sharing.</p>
+              <ul class="project-highlights">
+                  <li>50 states, 150 places, and 450 credited photos</li>
+                  <li>Five languages and 1,005 prerendered pages</li>
+                  <li>Daily planner, offline saves, and optional cloud trips</li>
+                </ul>
+              <p class="project-statusline">Deployment-ready foundation · public hosting and Supabase setup pending</p>
+            </details>
             <section class="engineering" aria-label="Engineering notes">
               <h3>Architecture</h3>
               <ol class="architecture"><li>Static guides</li><li>Daily planner</li><li>Local trip</li><li>Optional cloud sync</li></ol>
@@ -718,12 +708,12 @@
             <div class="case-bar"><span>Japan Travel</span><form method="dialog"><button class="dialog-close" value="close" aria-label="Close Japan Travel case study">×</button></form></div>
             <header class="case-study-header">
               <div>
-                <p class="case-study-kicker">07 / TRAVEL GUIDES &amp; ITINERARY PLANNING</p>
+                <p class="case-study-kicker">TRAVEL GUIDES &amp; ITINERARY PLANNING</p>
                 <h2 id="case-study-japan-travel-title">Japan Travel</h2>
                 <p>A Japan guide for the practical parts of a first visit, from finding an airport transfer to taking an itinerary offline.</p>
               </div>
-              
             </header>
+            <div class="tags"><span>Next.js</span><span>React</span><span>TypeScript</span><span>Leaflet</span><span>Three.js</span></div>
             <div class="case-study-metrics" aria-label="Japan Travel project summary">
               <div><span>COVERAGE</span><strong>47 prefectures</strong></div>
               <div><span>LANGUAGES</span><strong>8 interface languages</strong></div>
@@ -739,6 +729,17 @@
               <figure><a href="assets/japan-travel-arrival.webp"><img src="assets/japan-travel-arrival.webp" width="511" height="907" alt="Airport-to-hotel guide with airport choices, late arrivals, luggage, and step-free transfers" loading="lazy" decoding="async"></a><figcaption>First visit · airport-to-hotel guidance</figcaption></figure>
               <figure><a href="assets/japan-travel-planner.webp"><img src="assets/japan-travel-planner.webp" width="1080" height="921" alt="Kyoto itinerary showing accommodation, a yen budget for two travellers, and backup or offline export controls" loading="lazy" decoding="async"></a><figcaption>My trip · budget and export tools for a sample Kyoto itinerary</figcaption></figure>
             </div>
+            <details class="build-notes">
+              <summary>Build notes</summary>
+              <p class="work-category">Travel guides &amp; itinerary planning</p>
+              <p class="project-overview">Find your way from the airport to your first hotel, then plan the rest of your trip. Japan Travel pairs guides to all 47 prefectures with searchable street maps and a day-by-day itinerary.</p>
+              <ul class="project-highlights">
+                  <li>First-visit guidance and prefecture guides in eight languages</li>
+                  <li>A day-by-day plan for stops and lodging, with private notes and a trip budget</li>
+                  <li>Offline HTML itineraries, calendar export, and JSON backups</li>
+                </ul>
+              <p class="project-statusline">Runs locally · trip plans stay in the browser</p>
+            </details>
             <section class="engineering" aria-label="Engineering notes">
               <h3>Architecture</h3>
               <ol class="architecture"><li>Prefecture guide</li><li>Daily stops</li><li>Local itinerary</li><li>Offline HTML export</li></ol>

@@ -68,17 +68,18 @@
     scale = Math.max(width / artWidth, height / artHeight);
     offsetX = (width - artWidth * scale) * parseFloat(style.backgroundPositionX) / 100;
     offsetY = (height - artHeight * scale) * parseFloat(style.backgroundPositionY) / 100;
-    // Keep the flight to the right of the name and within the visible sky.
-    const compact = window.matchMedia('(max-width: 740px)').matches;
-    const minX = (width * (compact ? .06 : .44) - offsetX) / scale + 112;
-    const maxX = (width - offsetX) / scale - 112;
-    const left = Math.min(Math.max(minX, 880), maxX);
-    const portrait = compact && height > width;
-    const right = portrait ? maxX : Math.max(left, Math.min(1420, maxX));
+    // Keep a clear flight path between the introduction and the lookout.
+    // Position it in the visible sky even in immersive and portrait crops.
+    const compact = width <= 760;
+    const size = Math.min(compact ? 9.1 : 7.85, width / scale / 92, height / scale / 58);
+    const left = (width * (compact ? .01 : .435) - offsetX) / scale + 24*size;
+    const right = (width - offsetX) / scale - 24*size;
+    const center = Math.min(right - 40, Math.max(1085, left + 84));
     flight = {
-      center: (left + right) / 2,
-      radius: (right - left) / 2,
-      height: portrait ? 142 : Math.max(204, 147 - offsetY / scale)
+      cx: center,
+      rx: Math.max(0,Math.min(150,center-left,right-center)),
+      cy: Math.max(244, (height*.24 - offsetY) / scale + size*5),
+      size
     };
     context.setTransform(scale * density, 0, 0, scale * density, offsetX * density, offsetY * density);
     draw();
@@ -104,7 +105,7 @@
   }));
   function atmosphere() {
     const fire = world === 'nether';
-    const count = fire ? 110 : 62;
+    const count = fire ? 56 : 32;
     for (let i = 0; i < count; i++) {
       const p = particles[i];
       const speed = fire ? p.speed * 1.7 : p.speed * .5;
@@ -228,34 +229,144 @@
     }
   }
 
-  // Each frame is anchored on the shoulder so the body stays level during a flap.
-  const wyvern = new Image();
-  const wingFrames = [0, 1, 2, 3, 2, 1, 0, 0];
-  let flight;
-  let spell;
-  wyvern.addEventListener('load', draw);
-  function prepareDragon() {
-    if (root.dataset.view !== 'professional' && world === 'end' && !wyvern.src) wyvern.src = 'assets/wyvern.webp';
-  }
+  // A small articulated sky dragon. Coordinates are forward, up, and span.
+  // Project both wings, the tail and the hull from a single banked pose.
+  let flight, spell;
+  const plate = ['#383345','#100e18','#080711'];
+  const black = ['#262539','#090910','#04040a'];
+  const gold = ['#fff1af','#f1a242','#8e4829'];
+  const teal = ['#bbfff4','#47cfca','#14788b'];
+  const horn = ['#ffe1a3','#c68a4b','#744030'];
+  const wing = ['#322e48','#181528','#0d0b1c'];
+  const frost = ['#9789b7','#534767','#322737'];
+  const model = document.createElement('canvas');
+  model.width = 256;
+  model.height = 224;
+  const ink = model.getContext('2d');
+  let flightStart = 0;
   function dragon() {
-    if (!wyvern.naturalWidth) return;
-    const orbit = time * .38;
-    const depth = (1 + Math.cos(orbit)) / 2;
-    const facing = Math.cos(orbit) >= 0 ? 1 : -1;
-    const width = (161 + depth * 63) * (flight.height < 170 ? .67 : 1);
-    const x = flight.center + Math.sin(orbit) * flight.radius;
-    const y = flight.height + 29 * Math.sin(orbit * 2) + 5 * Math.sin(time * 6.5);
-    const pose = wingFrames[Math.floor(time * 8) % wingFrames.length];
-    const row = Math.floor(pose / 2);
-    const shoulder = row === 0 ? 203 : 154;
+    const t = time - flightStart;
+    const turn = t * .34;
+    const flap = t * 3.75 + .18;
+    const yaw = Math.atan2(-.49*Math.sin(turn), Math.cos(turn)) + .38;
+    const pitch = .05 * Math.cos(2*turn) - .04 * Math.sin(flap);
+    const roll = .22 * Math.sin(turn);
+    const depth = .5 + .5*Math.cos(turn);
+    const zoom = flight.size * (.82 + .18*depth);
+    const x = flight.cx + Math.sin(turn) * flight.rx;
+    const y = flight.cy - 20*Math.sin(2*turn) + 4*Math.cos(flap-.55);
+    const cy=Math.cos(yaw), sy=Math.sin(yaw);
+    const cr=Math.cos(roll), sr=Math.sin(roll);
+    const cp=Math.cos(pitch), sp=Math.sin(pitch);
+    const faces=[];
+    function point(a,b,c) {
+      const high=b*cr-c*sr, span=c*cr+b*sr;
+      const f=a*cp-high*sp, up=high*cp+a*sp;
+      const right=f*cy-span*sy, front=span*cy+f*sy;
+      return [128+right*4.5,112+(-up*.975+front*.22)*4.5,front*.975+up*.22];
+    }
+    function face(a,b,c,d,color) {
+      faces.push([a,b,c,d,color,a[2]+b[2]+c[2]+d[2]]);
+    }
+    // Draw only the three visible planes of each block.
+    function block(a,b,c,w,h,l,paint) {
+      const i=w/2, j=h/2, k=l/2;
+      const v=[];
+      for(let n=0;n<8;n++) v.push(point(a+(n&1?i:-i),b+(n&2?j:-j),c+(n&4?k:-k)));
+      const px=v[1][2]>v[0][2]?1:0, py=v[2][2]>v[0][2]?2:0, pz=v[4][2]>v[0][2]?4:0;
+      face(v[px],v[px+2],v[px+6],v[px+4],paint[2]);
+      face(v[py],v[py+1],v[py+5],v[py+4],paint[py?0:2]);
+      face(v[pz],v[pz+1],v[pz+3],v[pz+2],paint[1]);
+    }
+
+    // Tapered tail with a paired, amber-tipped fin. The wave trails the torso.
+    let tip;
+    for(let i=0;i<13;i++) {
+      const r=3.8-i*.215;
+      const a=-4.2-1.5*i, b=.36*i+1.9*Math.sin(t*1.9-i*.42)*i/12;
+      const c=2.6*Math.sin(t*1.35-i*.36)*i/12;
+      block(a,b,c,1.96,r,r,i%2?black:plate);
+      if (i<9 && !(i%2)) block(a-.45,b+r/2+.32,c,1.1,1.12,1.1,plate);
+      if(i===8 || i===10) block(a-.6,b,c,.5,r+.1,r+.1,teal);
+      tip=[a,b,c];
+    }
+    for(const side of [-1,1]) {
+      for(let i=0;i<3;i++) block(tip[0]-i,tip[1]+side*(.65+i*.48),tip[2]+side*i*.72,1.6,1.14,1.2,i===2?gold:plate);
+    }
+
+    block(-2,-.15,0,6.6,4.7,4.9,black);
+    block(1,.2,0,6,5.35,5.15,plate);
+    block(1,-1.9,0,5.9,1.95,3.85,black);
+    for(let i=0;i<5;i++) block(-4+i*1.75,2.3+i*.21,0,1.22,1.95,1.4,i===4?teal:plate);
+    for(let i=0;i<4;i++) {
+      const r=3.85-i*.32;
+      block(4+i*1.6,.7+i*.68,0,2.14,r,r,black);
+      block(3.52+i*1.6,2.64+i*.61,0,.85,1.3,.85,plate);
+    }
+    block(10.65,3.05,0,4.6,4.8,4.9,black);
+    block(14,2.5,0,3.7,2.37,3.9,plate);
+    block(13.3,.98,0,4.4,.78,3.4,black);
+    for (const side of [-1,1]) {
+      // Swept antlers, cheek blades, eyes and fangs.
+      for(let i=0;i<4;i++) {
+        block(9.1-i*.96,5.52+i*.52,(1.75+i*.37)*side,1.46,1.35-i*.17,1.1,i<2?plate:horn);
+      }
+      block(7.63,7,side*2.4,.82,1.6,.8,horn);
+      block(8.76,3.8,side*2.5,3.5,.86,.55,teal);
+      block(11.83,3.6,side*2.48,1.6,.85,.3,gold);
+      block(11.3,4.37,side*2.4,2.68,.66,.8,plate);
+      block(14.9,1.14,side*1.5,.62,1.1,.58,horn);
+      block(15,3.63,side*1.35,.74,.38,.55,black);
+      for (const hip of [-3.1,2.5]) {
+        const drift=.4*Math.sin(flap+hip);
+        block(hip,-1.65,side*2.2,1.95,3.36,1.85,plate);
+        block(hip-.84,-3.34+drift,side*2.4,2.65,1.4,1.37,black);
+        block(hip-1.83,-3.89+drift,side*2.45,.96,1.43,1.26,plate);
+        block(hip-1.54,-4.62+drift,side*2.52,1.1,.53,.92,horn);
+      }
+
+      // The outer flight feathers flex later than the shoulders. Each rib
+      // joins the preceding one, so the silhouette stays closed while banking.
+      let elevation=1.7, span=1.75, prev;
+      for(let i=0;i<=15;i++) {
+        const sweep=i/15;
+        const angle=.25+.72*Math.cos(flap-sweep*1.05)+(i<6?.22:-.16);
+        if(i>0) {elevation+=1.36*Math.sin(angle);span+=1.36*Math.cos(angle);}
+        const leading=i<6?2.4+i*.26:3.96-(i-6)*1.28;
+        const chord=i<6?7.1+i*.58:10.65-(i-6)*.98+(i%3===0?1.15:0);
+        const rib = (offset,h) => point(leading-offset,elevation+h,span*side);
+        const next = [rib(0,.6),rib(.98,.18),rib(1.7,0),rib(chord*.72,-1.1),rib(chord,-1.62+.28*Math.sin(flap-1))];
+        if(prev) {
+          const colors=[i===6?gold[0]:frost[1], i<12?plate[0]:teal[1],
+            i%4===0?black[1]:wing[side===1?1:0],i%3===1?plate[0]:black[1]];
+          for(let j=0;j<4;j++) face(prev[j],next[j],next[j+1],prev[j+1],colors[j]);
+        }
+        prev=next;
+        block(leading,elevation+.54,span*side,1.33,1.18,1.65,i===15?gold:black);
+        if(i===6) block(leading+.58,elevation+1.16,span*side,1.21,1.65,.93,horn);
+      }
+    }
+    ink.clearRect(0,0,model.width,model.height);
+    faces.sort((a,b)=>a[5]-b[5]);
+    ink.lineWidth=.8;
+    for (const [a,b,c,d,color] of faces) {
+      ink.fillStyle=ink.strokeStyle=color;
+      ink.beginPath();
+      ink.moveTo(a[0],a[1]);ink.lineTo(b[0],b[1]);ink.lineTo(c[0],c[1]);ink.lineTo(d[0],d[1]);
+      ink.closePath();ink.fill();ink.stroke();
+    }
     context.save();
-    context.globalAlpha = .84 + .16 * depth;
-    context.translate(x, y);
-    context.scale(facing * width / 320, width / 320);
-    context.rotate(.09 * Math.cos(orbit * 2));
-    context.drawImage(wyvern, (pose % 2) * 320, row * 316, 320, 316, -160, -shoulder, 320, 316);
+    context.globalAlpha=1;
+    context.imageSmoothingEnabled=false;
+    context.translate(x,y);
+    context.scale(zoom/4.5,zoom/4.5);
+    context.drawImage(model,-128,-112);
     context.restore();
     if (!spell) return;
+    if (!spell.origin) {
+      const mouth=point(16,2,0);
+      spell.origin={x:x+(mouth[0]-128)*zoom/4.5,y:y+(mouth[1]-112)*zoom/4.5};
+    }
     const age = time - spell.start;
     if (age > .55) {
       burst = { x: spell.x, y: spell.y, start: time };
@@ -263,7 +374,6 @@
       return;
     }
     // Tapping the night sky sends a short trail of starlight to that point.
-    if (!spell.origin) spell.origin = { x: x + facing * width * .46, y: y - .06 * width };
     const start = spell.origin;
     for (let i = 0; i < 16; i++) {
       const fraction = (age - i * .011) / .55;
@@ -296,16 +406,16 @@
         square(x, y, 4, '#b0f7ff', (1 - step / 19) * Math.sin(Math.PI * progress / .21));
       }
     }
-    dragon();
   }
 
   function draw() {
-    if (!canvas.width || !canvas.height || root.dataset.view==='professional') return;
+    if (!canvas.width || !canvas.height) return;
     context.clearRect(0, 0, artWidth, artHeight);
     if (world === 'overworld') meadow();
     if (world === 'nether') lava();
     if (world === 'end') night();
     atmosphere();
+    if (world === 'end') dragon();
     if (burst) {
       const age = time - burst.start;
       if (age > .85) {
@@ -341,14 +451,14 @@
   function updatePlayback() {
     cancelAnimationFrame(frame);
     parallax();
-    if (root.dataset.view==='professional' || !visible || document.hidden || root.dataset.motion === 'paused' || root.classList.contains('dialog-open')) return;
+    if (!visible || document.hidden || root.dataset.motion === 'paused' || root.classList.contains('dialog-open')) return;
     last = performance.now();
     frame = requestAnimationFrame(tick);
   }
   function transition() {
     world = root.dataset.world;
     palette = palettes[world];
-    prepareDragon();
+    flightStart = time;
     spell = null;
     burst = null;
     paintTerrain();
@@ -372,7 +482,6 @@
     else burst = target;
   });
   scene.addEventListener('animationend',()=>scene.classList.remove('travel'));
-  document.addEventListener('viewchange',()=>{ prepareDragon(); fitScene(); updatePlayback(); });
   document.addEventListener('skychange',draw);
   document.addEventListener('worldchange', transition);
   document.addEventListener('motionchange', updatePlayback);
@@ -383,7 +492,6 @@
     visible = entry.isIntersecting;
     updatePlayback();
   }).observe(scene);
-  prepareDragon();
   paintTerrain();
   fitScene();
 })();

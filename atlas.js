@@ -47,10 +47,8 @@
   }
   let list = false;
   function mode() {
-    const plain = root.dataset.view === 'professional';
-    atlas.hidden = list || plain;
+    atlas.hidden = list;
     tree.hidden = !atlas.hidden;
-    toggle.hidden = plain;
     toggle.textContent = atlas.hidden ? 'Show map' : 'List view';
     prompt();
     if (panel.open && !atlas.hidden) paint();
@@ -200,7 +198,7 @@
     });
   }
   panel.addEventListener('toggle',paint);
-  for (const e of ['worldchange','skychange','viewchange']) document.addEventListener(e,mode);
+  for (const e of ['worldchange','skychange']) document.addEventListener(e,mode);
   new ResizeObserver(paint).observe(atlas);
   mode();
 })();
